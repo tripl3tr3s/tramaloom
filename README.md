@@ -4,11 +4,24 @@ A free, open-source studio for generative art built on a grid. You make a piece 
 
 **Try it at [tramaloom.com](https://tramaloom.com)**
 
-![The Tramaloom studio on first visit: the welcome card over a blue grid piece, with the layer stack on the left and the Palette settings on the right](docs/tramaloom-onboarding.png)
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/gallery/breadboard.webp" width="260" alt="Breadboard: circuit wires with round terminals running over a grid of green and cream squares on a dark background"> | <img src="docs/gallery/knotwork.webp" width="260" alt="Knotwork: a cream and green Celtic knot interlacing over and under on a dark background"> | <img src="docs/gallery/topography.webp" width="260" alt="Topography: orange, red, green and cream contour lines of a noise landscape, broken by a fault line across the middle, on dark olive"> |
+| **Breadboard** | **Knotwork** | **Topography** |
+| <img src="docs/gallery/bloom.webp" width="260" alt="Bloom: a sunflower spiral of pale dots over wavy pink lines on deep purple"> | <img src="docs/gallery/currents.webp" width="260" alt="Currents: streamlines swirling around a centre over hatched cells on bright blue"> | <img src="docs/gallery/specimens.webp" width="260" alt="Specimens: a grid of twenty white spirograph rings and stars on near-black"> |
+| **Bloom** | **Currents** | **Specimens** |
+
+Six of the built-in presets, each at its own seed. Open one from the Library (`L`) and press `R`: every seed draws a new variation.
+
+<!-- Demo GIF slot: record about 10 s of pressing R, the mutation grid (M) and a vary range, save as docs/demo.gif (under 5 MB), then replace this comment with:
+![Pressing R for new seeds, then exploring variations in the mutation grid](docs/demo.gif)
+-->
 
 Tramaloom runs entirely in your browser. There is no account, no server and no tracking. It works offline once loaded and can be installed as an app.
 
 ## Try it in two minutes
+
+![The Tramaloom studio on first visit: the welcome card over a blue grid piece, with the layer stack on the left and the Palette settings on the right](docs/tramaloom-onboarding.png)
 
 1. **Press `R` a few times.** Each press draws a new seed: the same settings, a different outcome. Left and Right walk back through the seeds you have seen.
 2. **Open a preset.** Press `L` for the Library and pick one, such as **Knotwork** or **Bloom**.
@@ -113,7 +126,7 @@ Add layers with **+ Add**. Settings for each module are grouped, explained by th
 - **Learn, in English and Spanish.** Four short lessons in writing your own layer (**Your first grid**, **Seeds and randomness**, **Smooth noise**, **Lines for the plotter**), each adding a script layer and explaining its code beside the editor, with **Show me** to see a step done. Learn also has **Plot your first piece**, a no-code guide from a preset to paper, and a **Glossary** of the words the studio uses.
 - **English and Spanish.** The whole studio switches language (in Welcome, Learn, the `?` shortcuts list, or **More** on phones); a Spanish browser starts in Spanish. Module, setting and preset names switch too; saved documents, share links and minted pieces keep the English ids, so a piece made in Spanish opens the same in English.
 - **Export.** PNG at 2000 or 4000 px (re-rendered, never upscaled), SVG, the document as a `.tramaloom.json` file, and a share link.
-- **Edition (`E`), advanced.** Optional tools you do not need to make or export a picture. For long-form editions: traits and rarity, a census over many seeds, a contact sheet, batch export, pen plotter export and a self-hosted mint export. See [Long-form workflow](#long-form-workflow).
+- **Edition (`E`), advanced.** Optional tools you do not need to make or export a picture. For long-form editions: traits and rarity, a census over many seeds, a contact sheet, batch export, pen plotter export and a self-hosted mint export. See [Long-form workflow](docs/long-form.md).
 - **Plotter export (Edition > Plotter).** An SVG for pen plotters on A5, A4, A3 or Letter: every shape becomes its outline, one layer per color (one pen each), with the drawing distance and an estimated plotting time. Filled shapes are outlined, not shaded: add a Hatching layer for shading. Grain is left out unless you ask for it, and dot drawings (Attractor) plot as one pen tap per dot, which can take hours.
 
 ## Plot your first piece
@@ -216,94 +229,11 @@ Favourites and preferences (folded sections, the Help toggle) are also kept per 
 - **Your work is yours.** Images, documents and exports you make with Tramaloom belong to you; use them however you like, including commercially.
 - **The code** is MIT licensed. **The palettes** are original and released as CC0.
 
-## Long-form workflow
+## Learn more
 
-For an edition (many outputs of one design, one per seed), open **Edition** with `E`.
-
-1. Build the piece and decide the traits: 4 to 8 axes, values as words.
-2. **Settle the rarity table first.** Each seed picks a value by where its random number falls along the weights, so changing one weight moves the boundaries and many seeds switch value, not only rare ones. A seed you liked can change palette after a rarity tweak. (Share links and saved files carry their own weights, so they keep looking the same.)
-3. Run a census at the edition size and fix anything flagged: values that never appear, one value at 80% or more, values expected less than once.
-4. Look at many outputs on the contact sheet, then pick favourite seeds.
-5. Freeze the document before any mint or public sharing, and export with Batch (PNGs, a manifest with seeds and traits, and the document).
-
-## Self-hosted release (Edition > Mint export)
-
-Exports one file named `index.html` (about 35 to 50 KB) with the player engine, only the modules the piece uses, the document frozen as it is, and a header documenting the seed format, traits and weights, licences and the suggested capture size. It follows a minimal contract that most tools understand:
-
-- **Seed in:** `?hash=` (exactly 64 hex, optional `0x`), or `#hash=`. Without one, a random seed is chosen and written into the address bar. Anything else is rejected, never padded: `window.tramaloomError` is set and a `genart:error` event fires.
-- **Size:** `?width=` or `?height=` fixes that side in pixels and the other follows the aspect; both together fit the piece inside that box. Without them it fits the window, and resizes redraw the same piece. Capped at 8192 px a side and 16.7 megapixels so every current browser can draw it.
-- **Features out:** `window.$features`, computed from the seed before anything is drawn.
-- **Done:** `window.rendered` (the canvas) and a `genart:done` event, once per seed, when its frame is complete.
-- **Entry point:** `window.render(hash)`, and `window.tramaloom.svg()` for the same piece as SVG.
-- **Offline:** a Content-Security-Policy blocks every network request. The e2e test opens the file with the network disabled and checks that features and the display list match the studio byte for byte, plus an A-B-A render, the error signal, sizing, and non-ASCII names.
-
-Host it somewhere permanent (IPFS with a pinning service you pay for, or Arweave); a personal domain is mortal. Freeze the rarity table before exporting.
-
-## For developers
-
-### Run it
-
-```
-pnpm install
-pnpm build && pnpm preview                   # production build served locally
-pnpm --filter @tramaloom/studio exec vite     # dev server with hot reload
-pnpm -r test                                 # unit tests, including the frozen reference outputs
-pnpm typecheck
-pnpm e2e                                     # Chromium, Firefox and WebKit, incl. cross-engine determinism
-node packages/core/scripts/render.ts 9 out   # SVG previews of the starter document
-```
-
-### Layout
-
-```
-packages/core     pure TS, zero runtime deps; the engine, modules and presets. Ships inside mint exports.
-packages/runtime  the player for exported pieces (an engine plus one script per module) and the HTML assembler
-apps/studio       Vite + React 19 + Tailwind 4 static app (PWA)
-```
-
-### Core concepts
-
-- **Document:** an ordered stack of layers. Each layer names a module and holds its param settings.
-- **Param setting:** a fixed `value`, plus an optional `vary` (range with a distribution, or weights), plus `locked`.
-- **Hash:** 64 hex chars. Every layer, param and draw domain gets its own named sub-stream, so adding something never reshuffles the rest of an edition.
-- **Display list:** modules emit primitives in normalised space (short side = 1), and renderers scale once.
-
-### Determinism rules
-
-Enforced by tests:
-
-- No `Math.random`, `Date.now`, `performance.now` or `crypto` in `packages/core/src`.
-- `packages/core/test/golden.test.ts` freezes the output of every existing module. If it fails, an existing module now draws differently, which changes saved links: restore the old output (put new behaviour behind a param whose default keeps it), or bump `ENGINE_VERSION` in `packages/core/src/version.ts` and regenerate with `UPDATE_GOLDEN=1 pnpm test`.
-- Every built-in preset is drawn in Node, Chromium, Firefox and WebKit and the display lists must match byte for byte (`e2e/determinism.spec.ts`).
-
-- Drawing code uses only `+ - * /`, `Math.floor`, `Math.round`, `Math.sqrt`, `Math.abs`, `Math.min` and `Math.max`. Engines are not required to agree on the last bit of `Math.sin`, `Math.cos`, `Math.exp`, `Math.pow`, `**`, `Math.atan2` or `Math.hypot`, so a test (`generate.test.ts`) rejects them anywhere in `packages/core/src`: use `dsin` and `dcos` from `packages/core/src/math/trig.ts`, which do agree. A line that only feeds text on screen can opt out with the comment `determinism: display only`.
-
-By convention (review them in every change to `packages/core`):
-
-- Draw a fixed number of random values per cell, line or attempt, before any early return, so changing one probability does not reshuffle everything after it. Or give the varying part its own named stream.
-- Layer ids name random streams: never reuse or renumber them.
-
-### Adding a module
-
-1. Create `packages/core/src/modules/<id>.ts` with `defineModule({ id, label, description, params, apply })`.
-2. Give every param a `label`, a `help` text (a test requires it), a `group` for its section, and `showIf` when it only applies in some modes. Use `colorHelp()` for a Color setting.
-3. In `apply(scene, values, ctx)`, read `scene.frame`, `scene.cells`, `scene.lattice` and `scene.palette`, draw with `addItems`, take randomness from `ctx.rng("label")` streams, and pick colors with `pickColor` and `colorLookup` from `modules/color.ts`.
-4. Register it in `packages/core/src/modules/registry.ts`. If it draws into grid cells, add its id to `GRID_USERS` in `apps/studio/src/state/layerOrder.ts`, so the studio warns when no Grid runs above it.
-5. Test its invariants, add entries to `packages/core/test/golden.test.ts`, and run `UPDATE_GOLDEN=1 pnpm test`: the diff of `golden.json` must only add entries.
-6. Add a built-in preset that uses it (with at least 3 traits), so the cross-engine check covers it.
-
-The studio builds the settings panel, the Add menu entry, mutation, breeding, traits and plotter support from the module definition alone, and the mint player build (`packages/runtime/scripts/build.ts`) gives it its own small script from the registry, so a minted piece only carries the modules it uses.
-
-### Deploy
-
-Push to `main`. The GitHub Actions workflow typechecks, tests, builds `apps/studio` and publishes it to GitHub Pages. In the repo settings, set Pages to "GitHub Actions" once. There is no server, database or secret to maintain.
-
-Security settings that depend on the host:
-
-- **Content security policy.** Built pages carry their own policy in a `<meta>` tag (scripts, workers and data only from the site itself; no plugins; the only frame is the script sandbox). The dev server runs without it.
-- **Response headers.** `public/_headers` is read by Cloudflare Pages and Netlify (other hosts ignore it). It keeps the studio out of other sites' frames, and forces `sandbox.html` into an isolated origin even when it is opened directly. GitHub Pages cannot set headers; the pages then rely on their own checks: the studio refuses to run inside another page's frame and shows a link to open it in its own tab, and `sandbox.html` refuses to run unless its origin is opaque. The headers are a second layer.
-- **The script sandbox (tramaloom.com serves it from the same origin).** The studio always frames `sandbox.html` with `sandbox="allow-scripts"` and no `allow-same-origin`, so scripts get an opaque origin, cannot read the studio's storage, and the sandbox's own policy blocks every network request. That holds on the same origin. What a separate origin adds is a separate browser process, so a script that exhausts memory cannot take the studio's tab down with it.
-- **Optional: the sandbox on its own site.** Serve the same `sandbox.html` from a different *site*: another registrable domain, or a host on a public suffix such as `<name>.pages.dev`. A subdomain of the studio's domain is the same site and does not reliably get its own process. Build with `VITE_SANDBOX_URL=https://that-host/sandbox.html` and allow the studio's origin in that host's `frame-ancestors` (see `_headers`). The page carries no engine code (the studio sends it), so it rarely needs redeploying. The cost: the offline app caches only same-origin files, so script layers stop working offline.
+- [Long-form editions and self-hosted release](docs/long-form.md): traits, rarity, census, batch export and the mint export contract.
+- [For developers](docs/developers.md): run, test, layout, core concepts and deploy.
+- [Determinism rules and adding a module](docs/determinism.md): what keeps every picture the same forever, and how to add a new layer type.
 
 ## History
 

@@ -29,7 +29,7 @@ The runtime build comes first because `packages/runtime/test/assemble.test.ts` r
 
 ## The rules that keep pictures stable
 
-A document and a seed must draw the same picture forever, in every browser. Share links depend on it. Read [Determinism rules](README.md#determinism-rules) before touching `packages/core`. In short:
+A document and a seed must draw the same picture forever, in every browser. Share links depend on it. Read [Determinism rules](docs/determinism.md#determinism-rules) before touching `packages/core`. In short:
 
 - No `Math.random`, `Date.now`, `performance.now` or `crypto` in `packages/core/src`.
 - No `Math.sin`, `Math.cos`, `Math.pow`, `Math.exp`, `Math.atan2`, `Math.hypot` or `**` there either. Use `dsin` and `dcos` from `packages/core/src/math/trig.ts`. A test enforces this.
@@ -39,7 +39,7 @@ A document and a seed must draw the same picture forever, in every browser. Shar
 
 ## Adding a module
 
-Follow [Adding a module](README.md#adding-a-module). Every param needs a `label` and a `help` text, and the module needs golden entries and a built-in preset with at least 3 traits, so the cross-browser check covers it.
+Follow [Adding a module](docs/determinism.md#adding-a-module). Every param needs a `label` and a `help` text, and the module needs golden entries and a built-in preset with at least 3 traits, so the cross-browser check covers it.
 
 ## Studio text: English and Spanish
 

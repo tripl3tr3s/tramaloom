@@ -13,6 +13,16 @@ test("the welcome card shows once, then stays dismissed", async ({ page }) => {
   await expect(welcome).toBeHidden();
 });
 
+test("inside another page's frame, the studio offers its own tab instead of running", async ({ page, baseURL }) => {
+  await page.setContent(`<iframe src="${baseURL}/" width="800" height="600"></iframe>`);
+  const frame = page.frameLocator("iframe");
+  await expect(frame.getByRole("heading", { name: "Tramaloom opens in its own tab" })).toBeVisible();
+  await expect(frame.getByRole("link", { name: "Open Tramaloom" })).toHaveAttribute("target", "_blank");
+  // A sandboxed framer may block the new tab, so the address is also shown to copy.
+  await expect(frame.getByText(`${baseURL}/`, { exact: true })).toBeVisible();
+  await expect(frame.locator("canvas")).toHaveCount(0);
+});
+
 test.describe("after the welcome", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("tramaloom.welcomed", "1"));

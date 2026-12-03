@@ -488,6 +488,10 @@ export const en = {
   "fallback.copy": "Copy link to this piece",
   "fallback.fresh": "Start fresh",
   "fallback.details": "Error details",
+  "fallback.framedTitle": "Tramaloom opens in its own tab",
+  "fallback.framedBody": "This page shows Tramaloom inside another site. To keep your pieces safe, the studio only runs when it is the page itself.",
+  "fallback.framedOpen": "Open Tramaloom",
+  "fallback.framedAddress": "If the button does nothing, copy this address into a new tab:",
 
   // Code view
   "code.sourceOf": "Source code of {label}",
@@ -1010,6 +1014,10 @@ export const es: { readonly [K in MessageKey]: string } = {
   "fallback.copy": "Copiar el enlace de esta pieza",
   "fallback.fresh": "Empezar de nuevo",
   "fallback.details": "Detalles del error",
+  "fallback.framedTitle": "Tramaloom se abre en su propia pestaña",
+  "fallback.framedBody": "Esta página muestra Tramaloom dentro de otro sitio. Para proteger tus piezas, el estudio solo funciona cuando es la página misma.",
+  "fallback.framedOpen": "Abrir Tramaloom",
+  "fallback.framedAddress": "Si el botón no hace nada, copia esta dirección en una pestaña nueva:",
 
   "code.sourceOf": "Código fuente de {label}",
   "code.remixFailed": "No se pudo hacer remix de {label}: {error}",

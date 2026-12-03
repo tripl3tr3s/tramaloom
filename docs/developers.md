@@ -14,7 +14,7 @@ pnpm typecheck
 pnpm e2e                                     # Chromium, Firefox and WebKit, incl. cross-engine determinism
 node packages/core/scripts/render.ts 9 out   # SVG previews of the starter document
 node packages/core/scripts/render.ts 9 out --preset bloom   # ... or of a built-in preset
-node scripts/gallery.ts                      # the README gallery (docs/gallery/*.webp), via the mint player
+node scripts/gallery.ts                      # the README gallery (docs/gallery/*.webp) from the share links in docs/gallery/pieces.json
 ```
 
 ## Layout

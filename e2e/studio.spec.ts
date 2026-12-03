@@ -128,6 +128,26 @@ test.describe("after the welcome", () => {
     await expect.poll(() => page.evaluate(() => location.hash)).not.toBe(before);
   });
 
+  test("the link button by the seed copies a share link that reopens the same seed", async ({ page }) => {
+    // Clipboard permissions differ per browser; record what the studio writes instead.
+    await page.evaluate(() => {
+      const w = window as unknown as { copied?: string };
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (s: string) => void (w.copied = s) } });
+    });
+    const field = page.getByRole("textbox", { name: "Hash" });
+    const first = await field.inputValue();
+    await page.getByRole("button", { name: "Reroll" }).click();
+    // The field shows the new seed a moment after the click; read it only once it has.
+    await expect(field).not.toHaveValue(first);
+    const seed = await field.inputValue();
+    await page.getByRole("button", { name: "Copy share link" }).click();
+    await expect(page.getByText("Link copied")).toBeVisible();
+    const link = await page.evaluate(() => (window as unknown as { copied?: string }).copied ?? "");
+    expect(link).toContain(`&h=${seed}`);
+    await page.goto(link);
+    await expect(page.getByRole("textbox", { name: "Hash" })).toHaveValue(seed);
+  });
+
   test("a long params panel says what is below and scrolls to it", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.getByRole("button", { name: "Palette", exact: true }).click();

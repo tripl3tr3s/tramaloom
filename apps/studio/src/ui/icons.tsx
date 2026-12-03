@@ -95,6 +95,14 @@ export const StarIcon = ({ filled = false }: { readonly filled?: boolean }) => (
   </svg>
 );
 
+/** Two chain links: copy a share link. */
+export const LinkIcon = () => (
+  <Icon>
+    <path d="M6.8 9.2a2.6 2.6 0 0 0 3.7 0l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.9.9" />
+    <path d="M9.2 6.8a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.9-.9" />
+  </Icon>
+);
+
 export const CloseIcon = () => (
   <Icon size={10}>
     <path d="M4 4l8 8M12 4l-8 8" />

@@ -1,0 +1,35 @@
+name: Bug
+description: Something in the studio or an export does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Share link
+      description: Export > Copy share link. It holds the piece and its seed, which is usually all it takes to reproduce the bug. Or attach the .tramaloom.json file below.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 140
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and device
+      placeholder: macOS 15, laptop
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, error details from the "Something broke" screen, steps to reproduce.

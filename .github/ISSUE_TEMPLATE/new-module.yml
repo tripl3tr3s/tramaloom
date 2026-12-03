@@ -1,0 +1,30 @@
+name: New module idea
+description: Suggest a new kind of layer to draw with.
+labels: [module idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What it draws
+      description: Describe the look. Sketches, photos or links to the technique help.
+    validations:
+      required: true
+  - type: input
+    id: technique
+    attributes:
+      label: Technique
+      description: The algorithm or tradition behind it, if you know it (for example Truchet tiles, reaction-diffusion, L-systems).
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Why a new module
+      description: Which existing module comes closest, and why a new param on it would not be enough. See the module list in the README.
+    validations:
+      required: true
+  - type: checkboxes
+    id: original
+    attributes:
+      label: Originality
+      options:
+        - label: This is a technique, not a copy of a specific artist's piece.
+          required: true

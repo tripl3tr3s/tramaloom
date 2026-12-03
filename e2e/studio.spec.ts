@@ -134,8 +134,12 @@ test.describe("after the welcome", () => {
       const w = window as unknown as { copied?: string };
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (s: string) => void (w.copied = s) } });
     });
+    const field = page.getByRole("textbox", { name: "Hash" });
+    const first = await field.inputValue();
     await page.getByRole("button", { name: "Reroll" }).click();
-    const seed = await page.getByRole("textbox", { name: "Hash" }).inputValue();
+    // The field shows the new seed a moment after the click; read it only once it has.
+    await expect(field).not.toHaveValue(first);
+    const seed = await field.inputValue();
     await page.getByRole("button", { name: "Copy share link" }).click();
     await expect(page.getByText("Link copied")).toBeVisible();
     const link = await page.evaluate(() => (window as unknown as { copied?: string }).copied ?? "");

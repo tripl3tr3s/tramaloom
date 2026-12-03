@@ -6,9 +6,9 @@ A free, open-source studio for generative art built on a grid. You make a piece 
 
 | | | |
 |:---:|:---:|:---:|
-| <img src="docs/gallery/breadboard.webp" width="260" alt="Breadboard: thin lime circuit traces winding between hexagon cells in orange, red, green, cream and near-black on a blue background"> | <img src="docs/gallery/knotwork.webp" width="260" alt="Knotwork: a cream and green Celtic knot interlacing over and under on a dark background"> | <img src="docs/gallery/topography.webp" width="260" alt="Topography: orange, red, green and cream contour lines of a noise landscape, broken by a fault line across the middle, on dark olive"> |
+| <img src="docs/gallery/breadboard.webp" width="260" alt="Breadboard: thin lime circuit traces winding between hexagon cells in orange, red, green, cream and near-black on a blue background"> | <img src="docs/gallery/knotwork.webp" width="260" alt="Knotwork: a dense orange Celtic knot woven over and under, with one teal and one black strand crossing it diagonally, on deep maroon"> | <img src="docs/gallery/topography.webp" width="260" alt="Topography: white, peach and pink contour lines of a noise landscape split by a fault line, crossed by straight blue threads, on deep purple"> |
 | **Breadboard** | **Knotwork** | **Topography** |
-| <img src="docs/gallery/bloom.webp" width="260" alt="Bloom: a sunflower spiral of pale dots over wavy pink lines on deep purple"> | <img src="docs/gallery/currents.webp" width="260" alt="Currents: streamlines swirling around a centre over hatched cells on bright blue"> | <img src="docs/gallery/specimens.webp" width="260" alt="Specimens: a grid of twenty white spirograph rings and stars on near-black"> |
+| <img src="docs/gallery/bloom.webp" width="260" alt="Bloom: green dots of different sizes in a loose sunflower spiral over fine white wavy lines, on near-black"> | <img src="docs/gallery/currents.webp" width="260" alt="Currents: sweeping streamlines in red, orange, gold and white, with small cross-hatched patches, on dark navy"> | <img src="docs/gallery/specimens.webp" width="260" alt="Specimens: spirograph flowers, stars and rings of different sizes in orange, gold and teal, on near-black"> |
 | **Bloom** | **Currents** | **Specimens** |
 
 Six pieces made with the built-in presets. Open a preset from the Library (`L`) and press `R`: every seed draws a new variation.

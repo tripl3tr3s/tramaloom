@@ -29,14 +29,19 @@ export function useDialog<T extends HTMLElement>(onKey: (e: KeyboardEvent) => vo
   useLayoutEffect(() => {
     handler.current = onKey;
   });
-  useEffect(() => {
+  // A layout effect, not a plain one: it runs before the dialog is first painted, so a key
+  // pressed as soon as the dialog shows (Escape, a digit) is never lost. A slow lazy load
+  // in WebKit left a gap between paint and a plain effect where Escape did nothing.
+  useLayoutEffect(() => {
     ref.current?.focus();
     const listener = (e: KeyboardEvent) => handler.current(e);
     window.addEventListener("keydown", listener);
-    return () => {
-      window.removeEventListener("keydown", listener);
-      if (previous?.isConnected) previous.focus();
-    };
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+  // Giving focus back stays a plain effect: its cleanup runs after the close is committed,
+  // once the app behind the dialog is no longer inert (focus() on an inert element does nothing).
+  useEffect(() => () => {
+    if (previous?.isConnected) previous.focus();
   }, [previous]);
   return ref;
 }

@@ -65,15 +65,20 @@ test("a press on the track moves the nearest end there", async ({ page }) => {
 });
 
 test("arrow keys on a thumb step its end and leave the seed alone", async ({ page }) => {
+  // Left is also "previous seed" in the studio. Step to a second seed first, so a Left that
+  // leaked out of the slider would go back to the first one and disable "Previous seed".
+  // (Checked through that button, not the address bar, which follows the state 250 ms later.)
+  const prev = page.getByRole("button", { name: "Previous seed (Left)" });
+  // A programmatic click: on narrow screens the layer sheet covers the toolbar.
+  await page.getByRole("button", { name: "Next seed (Right)" }).evaluate((b: HTMLButtonElement) => b.click());
+  await expect(prev).toBeEnabled();
   const r = await varyOn(page, "cols");
   const min = r.getByRole("slider", { name: /lowest value/ });
-  const url = page.url();
   const before = await now(min);
   await min.focus();
   await page.keyboard.press("ArrowLeft");
   await expect(min).toHaveAttribute("aria-valuenow", String(before - 1));
-  // Left is also "previous seed" in the studio; the slider keeps it.
-  expect(page.url()).toBe(url);
+  await expect(prev).toBeEnabled();
 });
 
 test("dragging a choice's bar sets its chance, and the number boxes follow", async ({ page }) => {

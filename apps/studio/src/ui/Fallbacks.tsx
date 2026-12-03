@@ -34,6 +34,24 @@ export function Unsupported({ missing }: { readonly missing: readonly string[] }
   );
 }
 
+/** Shown instead of the studio when another page frames it (see framed.ts). */
+export function Framed() {
+  return (
+    <main className={page}>
+      <div className={card}>
+        <h1 className="text-base font-semibold text-white">{tr("fallback.framedTitle")}</h1>
+        <p>{tr("fallback.framedBody")}</p>
+        <a className={`inline-block ${primary}`} href={window.location.href} target="_blank" rel="noopener noreferrer">
+          {tr("fallback.framedOpen")}
+        </a>
+        {/* A sandboxed frame can block new tabs, so the address is also shown to copy. */}
+        <p className="text-xs text-zinc-500">{tr("fallback.framedAddress")}</p>
+        <p className="select-all break-all font-mono text-xs text-zinc-300">{window.location.href}</p>
+      </div>
+    </main>
+  );
+}
+
 interface State {
   readonly error: Error | null;
 }

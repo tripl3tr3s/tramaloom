@@ -1,6 +1,6 @@
 import { normaliseHash } from "@tramaloom/core";
 import { useEffect, useRef, useState } from "react";
-import { ChevronIcon, StarIcon } from "./icons.tsx";
+import { ChevronIcon, LinkIcon, StarIcon } from "./icons.tsx";
 import { useLang } from "../i18n/i18n.tsx";
 import { Menu } from "./Menu.tsx";
 
@@ -84,7 +84,7 @@ export function Toolbar(p: Props) {
         →
       </button>
       <input
-        className="w-32 lg:w-36 rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 outline-none focus:text-zinc-100 focus:ring-1 focus:ring-sky-500 xl:w-56 max-md:order-last max-md:min-w-0 max-md:flex-1"
+        className="w-32 lg:w-28 rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 outline-none focus:text-zinc-100 focus:ring-1 focus:ring-sky-500 xl:w-48 max-md:order-last max-md:min-w-0 max-md:flex-1"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commitHash}
@@ -101,6 +101,10 @@ export function Toolbar(p: Props) {
         title={p.favorite ? t("toolbar.unfavouriteHint") : t("toolbar.favouriteHint")}
       >
         <StarIcon filled={p.favorite} />
+      </button>
+      {/* The same action as Export > Copy share link, next to the seed it shares. */}
+      <button type="button" className={`${btn} ${row2}`} onClick={p.onCopyLink} aria-label={t("toolbar.copyLink")} title={t("toolbar.copyLinkHint")}>
+        <LinkIcon />
       </button>
       {sep}
       <button type="button" className={btn} onClick={p.onUndo} disabled={!p.canUndo} title={t("toolbar.undoHint")} aria-label={t("toolbar.undo")}>

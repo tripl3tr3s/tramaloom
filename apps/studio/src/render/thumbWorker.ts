@@ -7,7 +7,7 @@ interface WorkerScope {
 }
 const scope = self as unknown as WorkerScope;
 
-// Newest request id. onmessage runs between the awaits below, so a running
+// Newest request id. onmessage runs at the yield before each job, so a running
 // batch sees a newer request arrive and stops early.
 let newest = 0;
 
@@ -32,6 +32,9 @@ scope.onmessage = (e) => {
     const images: (Blob | null)[] = [];
     try {
       for (const job of jobs) {
+        // Let a newer request's onmessage run first. WebKit can finish convertToBlob without
+        // returning to the event loop, so without this an outdated batch ran to the end.
+        await new Promise((resolve) => setTimeout(resolve, 0));
         if (newest !== id) return; // superseded: the newer batch will answer
         images.push(await render(job, size));
       }

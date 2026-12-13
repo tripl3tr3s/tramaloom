@@ -28,6 +28,8 @@ This process was adopted on 2026-12-13. Work before PR #1 (2026-12-02) was commi
 
 | Date | Decision | Status |
 | --- | --- | --- |
+| 2026-12-13 | [Require a pull request and green CI to change main](docs/decisions/2026-12-13-protect-main-with-ci.md) | Accepted |
+| 2026-12-13 | [Dependency updates wait for the maintainer](docs/decisions/2026-12-13-no-dependency-automerge.md) | Accepted |
 | 2026-12-02 | [Animation takes an optional integer frame; a still never changes](docs/decisions/2026-12-02-animation-integer-frame.md) | Accepted |
 | 2026-11-20 | [Run user scripts in an opaque-origin sandbox, after consent](docs/decisions/2026-11-20-script-sandbox.md) | Accepted |
 | 2026-11-20 | [Minted pieces carry only the modules they use](docs/decisions/2026-11-20-split-mint-player.md) | Accepted |

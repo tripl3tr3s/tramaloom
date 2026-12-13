@@ -8,6 +8,8 @@ Records marked "retroactive" were written on 2026-12-13 from commits, pull reque
 
 | Date | Decision | Status |
 | --- | --- | --- |
+| 2026-12-13 | [Require a pull request and green CI to change main](2026-12-13-protect-main-with-ci.md) | Accepted |
+| 2026-12-13 | [Dependency updates wait for the maintainer](2026-12-13-no-dependency-automerge.md) | Accepted |
 | 2026-12-02 | [Animation takes an optional integer frame; a still never changes](2026-12-02-animation-integer-frame.md) | Accepted (retroactive) |
 | 2026-11-20 | [Run user scripts in an opaque-origin sandbox, after consent](2026-11-20-script-sandbox.md) | Accepted (retroactive) |
 | 2026-11-20 | [Minted pieces carry only the modules they use](2026-11-20-split-mint-player.md) | Accepted (retroactive) |

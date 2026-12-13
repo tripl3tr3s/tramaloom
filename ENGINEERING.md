@@ -54,3 +54,4 @@ Real defects and what caught them. Kept to learn which safety nets work.
 - **The script sandbox shares the studio's origin on tramaloom.com.** Scripts cannot read its data, but one that exhausts memory can crash the tab. A separate site would fix that and break offline script layers ([record](docs/decisions/2026-11-20-script-sandbox.md)).
 - **GitHub Pages cannot send response headers.** The studio checks for itself whether it is framed and refuses to run. `public/_headers` applies only on hosts that read it.
 - **CI retries a failed e2e test once.** This absorbs slow browser starts, but it can also hide a real race, as it did before PR #5.
+- **`workbox-build` runs with a newer `glob` than it asks for.** An override in `pnpm-workspace.yaml` forces `glob` 14 because version 11 has known vulnerabilities. Remove it once `workbox-build` updates its own dependency.

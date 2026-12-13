@@ -18,7 +18,7 @@ Every change, human or agent-built, goes through a pull request:
 1. A branch per change, opened as a **draft** PR with the [template](.github/pull_request_template.md).
 2. Self-review (automated review, tests, security review where relevant) before handoff; what it catches is listed in the PR.
 3. Human review. The maintainer is the only one who merges (squash).
-4. Open questions are listed in the PR under "Decisions needed". Significant answers become a [decision record](docs/decisions/) in a separate small PR.
+4. Open questions are listed in the PR under "Decisions needed". Significant answers become a [decision record](docs/decisions/) in the PR that implements them, or in a separate small PR.
 
 AI agents (Claude Code) write a share of the code here. Their commits carry a `Co-Authored-By: Claude` trailer.
 
@@ -28,6 +28,7 @@ This process was adopted on 2026-12-13. Work before PR #1 (2026-12-02) was commi
 
 | Date | Decision | Status |
 | --- | --- | --- |
+| 2026-12-13 | [Docs-only pull requests skip the e2e tests](docs/decisions/2026-12-13-docs-prs-skip-e2e.md) | Accepted |
 | 2026-12-13 | [Require a pull request and green CI to change main](docs/decisions/2026-12-13-protect-main-with-ci.md) | Accepted |
 | 2026-12-13 | [Dependency updates wait for the maintainer](docs/decisions/2026-12-13-no-dependency-automerge.md) | Accepted |
 | 2026-12-02 | [Animation takes an optional integer frame; a still never changes](docs/decisions/2026-12-02-animation-integer-frame.md) | Accepted |

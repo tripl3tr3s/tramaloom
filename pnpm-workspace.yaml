@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - apps/*
+# workbox-build 7.4.1 still asks for glob 11, which has known vulnerabilities.
+# Remove this once workbox-build depends on glob 14.0.6 or later.
+overrides:
+  workbox-build>glob: ^14.0.6

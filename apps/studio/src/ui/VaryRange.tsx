@@ -123,14 +123,14 @@ export function VaryRange({ spec, vary, resolved, onChange, onCheckpoint }: Prop
   return (
     <div className="flex-1">
       <svg viewBox="0 0 100 20" preserveAspectRatio="none" className="block h-4 w-full" aria-hidden="true">
-        <path d={curve} className="fill-sky-500/25 stroke-sky-400/70" strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
+        <path d={curve} className="fill-accent/25 stroke-accent/70" strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="slider-track relative cursor-pointer" data-vary-track="" {...drag}>
-        <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-zinc-700" />
-        <div className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-sky-500" style={{ left: `${lo}%`, width: `${Math.max(0, hi - lo)}%` }} />
+        <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-control-hover" />
+        <div className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-accent" style={{ left: `${lo}%`, width: `${Math.max(0, hi - lo)}%` }} />
         {resolved !== undefined && (
           <div
-            className="pointer-events-none absolute top-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded bg-white/90"
+            className="pointer-events-none absolute top-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-control bg-fg/90"
             style={{ left: `${pct(resolved)}%` }}
             title={t("vary.seedValue")}
           />

@@ -28,10 +28,17 @@ body {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #f4f4f5;
-  border: 2px solid #0ea5e9;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  background: var(--thumb);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-1);
   cursor: grab;
+  transition: scale var(--dur-fast) var(--motion-spring);
+}
+/* A thumb grows a little while it is held. */
+.vary-thumb:active,
+.slider-track:active .share-thumb {
+  scale: 1.2;
+  cursor: grabbing;
 }
 .share-thumb {
   width: 10px;
@@ -41,7 +48,7 @@ body {
 .vary-thumb:focus-visible,
 .slider-track:focus-visible .share-thumb {
   outline: none;
-  box-shadow: 0 0 0 3px rgb(56 189 248 / 0.5);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 55%, transparent);
 }
 
 /* Fingers need a bigger target than a mouse pointer. */
@@ -63,10 +70,10 @@ body {
 .panel-scroll {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: #3f3f46 transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 /* Set by ScrollHints once a panel is scrolled: a soft shadow says there is more above. */
 .panel-scroll[data-scrolled] {
-  box-shadow: inset 0 10px 10px -10px rgb(0 0 0 / 0.7);
+  box-shadow: inset 0 10px 10px -10px var(--shadow-color);
 }

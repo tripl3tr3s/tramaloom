@@ -70,11 +70,11 @@ export function ScrollHints() {
   return (
       <div ref={ref} className="pointer-events-none sticky bottom-0 h-0" aria-hidden={hints.below === null}>
         {hints.below !== null && (
-          <div className="absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-gradient-to-t from-zinc-900 via-zinc-900/80 to-transparent pb-2">
+          <div className="absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-gradient-to-t from-surface-1 via-surface-1/80 to-transparent pb-2">
             <button
               type="button"
               onClick={showNext}
-              className="pointer-events-auto flex items-center gap-1 rounded-full bg-zinc-800 px-2.5 py-1 text-[11px] text-zinc-200 shadow-lg shadow-black/50 ring-1 ring-zinc-700 hover:bg-zinc-700 focus-visible:outline-none focus-visible:ring-sky-500"
+              className="pointer-events-auto flex items-center gap-1 rounded-full bg-control px-2.5 py-1 text-2xs text-fg shadow-mid ring-1 ring-line-strong hover:bg-control-hover focus-visible:outline-none focus-visible:ring-focus"
             >
               {hints.below ? t("scroll.more", { name: hints.below }) : t("scroll.below")}
               <span aria-hidden="true">↓</span>

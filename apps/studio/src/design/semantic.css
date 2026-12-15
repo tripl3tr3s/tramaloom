@@ -68,6 +68,8 @@
   --danger-soft: light-dark(var(--coral-100), var(--coral-900));
   --success: light-dark(var(--mint-700), var(--mint-300));
   --success-soft: light-dark(var(--mint-100), var(--mint-900));
+  /* Slider thumbs: bright in both themes, ringed in accent. */
+  --thumb: light-dark(var(--white), var(--cream-200));
   /* The favourite star and the unsaved dot. */
   --mark: light-dark(var(--saffron-600), var(--saffron-400));
 

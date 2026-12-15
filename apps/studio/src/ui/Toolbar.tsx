@@ -75,12 +75,15 @@ export function Toolbar(p: Props) {
         onChange={(e) => p.onRename(e.target.value)}
         aria-label={t("toolbar.pieceName")}
       />
-      {p.unsaved && (
-        <span className="-ml-1 grid size-4 place-items-center" title={t("toolbar.unsavedHint")}>
-          <span className="size-1.5 rounded-full bg-mark" aria-hidden="true" />
-          <span className="sr-only">{t("toolbar.unsaved")}</span>
-        </span>
-      )}
+      {/* The slot is always there, so the dot appearing never widens the toolbar into a second row. */}
+      <span className="-ml-1 grid size-4 shrink-0 place-items-center" title={p.unsaved ? t("toolbar.unsavedHint") : undefined}>
+        {p.unsaved && (
+          <>
+            <span className="size-1.5 rounded-full bg-mark" aria-hidden="true" />
+            <span className="sr-only">{t("toolbar.unsaved")}</span>
+          </>
+        )}
+      </span>
       {sep}
       {/* Phones: forces the seed controls onto their own row. */}
       <span className={`hidden basis-full max-md:block ${row2}`} aria-hidden="true" />

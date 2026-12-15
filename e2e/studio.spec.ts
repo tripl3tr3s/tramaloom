@@ -38,6 +38,20 @@ test.describe("after the welcome", () => {
     await expect(button).toBeFocused();
   });
 
+  test("the toolbar keeps its size when the piece gets unsaved changes", async ({ page }) => {
+    // A toolbar that grows when the unsaved dot appears can wrap to a second row, which resizes
+    // the artwork under the person's first edit (it broke the Remix check on CI's fonts).
+    // The width its content needs: the stretching spacer would hide any change, so it is left out.
+    const used = () =>
+      page.locator("header > *").evaluateAll((els) =>
+        els.filter((el) => getComputedStyle(el).flexGrow === "0").reduce((sum, el) => sum + el.getBoundingClientRect().width, 0),
+      );
+    const before = await used();
+    await page.getByRole("textbox", { name: "Piece name" }).fill("Renamed");
+    await expect(page.getByText("Unsaved changes")).toBeAttached();
+    expect(await used()).toBe(before);
+  });
+
   test("starring a seed adds it to the favourites strip and survives a reload", async ({ page }) => {
     const star = page.getByRole("button", { name: "Favourite this seed" });
     await star.click();

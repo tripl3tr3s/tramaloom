@@ -40,10 +40,13 @@ describe("studio text goes through the messages", () => {
     });
   // Words that are the same in every language, or names.
   const allowed = new Set(["Tramaloom", "SVG", "PNG", "JSON", "GitHub"]);
+  // Dev-server tools, never built into the studio (design.html is not a build input).
+  const devOnly = new Set(["design/StylePage.tsx"]);
 
   it("no .tsx file writes English words straight into the page", () => {
     const found: string[] = [];
     for (const file of files(join(import.meta.dirname, "../src"))) {
+      if (devOnly.has(file.split("/src/")[1] ?? "")) continue;
       const src = readFileSync(file, "utf8");
       const jsxText = [...src.matchAll(/>\s*([A-Z][a-z]+(?:[ ,.'][a-z]+)+[.!?]?)\s*</g)].map((m) => m[1] ?? "");
       const attrs = [...src.matchAll(/\b(?:title|aria-label|placeholder|alt)="([A-Z][a-z][^"]*)"/g)].map((m) => m[1] ?? "");

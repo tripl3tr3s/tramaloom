@@ -28,9 +28,7 @@ interface Props {
 }
 
 
-const input = "rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-100 outline-none focus:ring-1 focus:ring-sky-500";
-const chip = (on: boolean): string =>
-  `rounded px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${on ? "bg-sky-600 text-white" : "bg-zinc-800 text-zinc-400 hover:text-zinc-200"}`;
+const input = "field";
 
 function format(v: ParamValue | undefined): string {
   // Up to 4 decimals, trailing zeros dropped, so small steps like 0.0012 stay visible.
@@ -108,14 +106,14 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
     );
 
   return (
-    <div ref={rowRef} className="border-b border-zinc-800/80 py-2" data-param={name}>
+    <div ref={rowRef} className="border-b border-line py-2" data-param={name}>
       <div className="mb-1 flex items-center gap-2">
         <span className="flex min-w-0 flex-1 items-center gap-1">
-          <span className="truncate text-xs text-zinc-300">{spec.label}</span>
+          <span className="truncate text-xs text-fg-muted">{spec.label}</span>
           {spec.help && (
             <button
               type="button"
-              className={`grid size-3.5 shrink-0 place-items-center rounded-full text-[9px] font-semibold ring-1 focus-visible:outline-none focus-visible:ring-sky-500 ${helpShown ? "bg-zinc-600 text-white ring-zinc-500" : "text-zinc-500 ring-zinc-700 hover:text-zinc-200"}`}
+              className={`grid size-3.5 shrink-0 place-items-center rounded-full text-[9px] font-semibold ring-1 focus-visible:outline-none focus-visible:ring-focus ${helpShown ? "bg-control-hover text-fg ring-fg-subtle" : "text-fg-subtle ring-line-strong hover:text-fg"}`}
               aria-label={t("param.about", { label: spec.label })}
               aria-expanded={helpShown}
               aria-controls={helpId}
@@ -126,24 +124,24 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
           )}
         </span>
         {varying && (
-          <span className="font-mono text-[11px] text-sky-400" title={t("vary.seedValue")}>
+          <span className="font-mono text-2xs text-accent-fg" title={t("vary.seedValue")}>
             = {typeof resolved === "string" && spec.kind === "enum" ? optionLabel(resolved) : format(resolved)}
           </span>
         )}
         {canVary && (
-          <button type="button" className={chip(!!vary)} onClick={toggleVary} aria-pressed={!!vary} title={t("param.varyHint")}>
+          <button type="button" className="chip" onClick={toggleVary} aria-pressed={!!vary} title={t("param.varyHint")}>
             {t("param.vary")}
           </button>
         )}
         {vary && (
-          <button type="button" className={chip(locked)} onClick={toggleLock} aria-pressed={locked} title={t("param.lockHint")}>
+          <button type="button" className="chip" onClick={toggleLock} aria-pressed={locked} title={t("param.lockHint")}>
             {t("param.lock")}
           </button>
         )}
         {!isDefaultSetting(spec, setting) && (
           <button
             type="button"
-            className="grid size-5 place-items-center rounded text-zinc-500 hover:bg-zinc-700 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500"
+            className="grid size-5 place-items-center rounded-control text-fg-subtle hover:bg-control-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus"
             data-reset=""
             onClick={reset}
             aria-label={t("param.resetNamed", { label: spec.label })}
@@ -154,7 +152,7 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
         )}
       </div>
       {helpShown && (
-        <p id={helpId} className="mb-1.5 text-[11px] leading-snug text-zinc-500">
+        <p id={helpId} className="mb-1.5 text-2xs leading-snug text-fg-subtle">
           {spec.help}
         </p>
       )}
@@ -168,7 +166,7 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
             onChange={(vr, record) => onChange(withVary(vr), record)}
             onCheckpoint={onCheckpoint}
           />
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-400">
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-2xs text-fg-muted">
             {/* Unclamped while typing ("12" passes through "1"); core orders the ends itself. */}
             {numberBox(vary.min, (n) => onChange(withVary({ ...vary, min: n }), true), t("param.lowest", { label: spec.label }))}
             <span>{t("param.to")}</span>
@@ -186,7 +184,7 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
               ))}
             </select>
           </div>
-          <label className="mt-1 flex items-center gap-1.5 text-[11px] text-zinc-500" title={t("param.ifLockedHint")}>
+          <label className="mt-1 flex items-center gap-1.5 text-2xs text-fg-subtle" title={t("param.ifLockedHint")}>
             <span>{t("param.ifLocked")}</span>
             {numberBox(Number(value), (n) => onChange(withValue(n), true), t("param.fixed", { label: spec.label }))}
           </label>
@@ -198,7 +196,7 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
           <div className="flex items-center gap-2">
             <input
               type="range"
-              className="flex-1 accent-sky-500"
+              className="flex-1 accent-accent"
               min={spec.min}
               max={spec.max}
               step={step}
@@ -211,7 +209,7 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
             {numberBox(Number(value), (n) => onChange(withValue(n), true), t("param.value", { label: spec.label }))}
           </div>
           {vary?.kind === "range" && (
-            <p className="mt-1 text-[11px] text-zinc-500">
+            <p className="mt-1 text-2xs text-fg-subtle">
               {t("param.lockedVaries", { min: format(vary.min), max: format(vary.max), dist: distLabel(vary.dist) })}
             </p>
           )}
@@ -221,7 +219,7 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
       {spec.kind === "enum" &&
         (swatches ? (
           <div>
-            {varying && <p className="mb-1 text-[11px] text-zinc-500">{t("param.swatchVarying")}</p>}
+            {varying && <p className="mb-1 text-2xs text-fg-subtle">{t("param.swatchVarying")}</p>}
             <SwatchPicker
               label={spec.label}
               options={spec.options}
@@ -248,10 +246,10 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
         ))}
 
       {spec.kind === "bool" && (
-        <label className={`flex items-center gap-2 text-xs text-zinc-400 ${varying ? "opacity-40" : ""}`}>
+        <label className={`flex items-center gap-2 text-xs text-fg-muted ${varying ? "opacity-40" : ""}`}>
           <input
             type="checkbox"
-            className="accent-sky-500"
+            className="accent-accent"
             checked={value === true}
             onChange={(e) => onChange(withValue(e.target.checked), true)}
           />
@@ -270,8 +268,8 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
               const isDrawn = o === drawn;
               return (
                 // A div, not a label: a tap on the bar must not focus the number box (and open a phone keyboard).
-                <div key={o} className="flex items-center gap-2 text-[11px] text-zinc-400" title={t("param.share", { option: optionLabel(o), pct: Math.round(share * 100) })}>
-                  {swatches?.[o] ? <Swatch colors={swatches[o]} className="h-3 w-16 shrink-0" /> : <span className={`w-16 shrink-0 truncate ${isDrawn ? "text-zinc-100" : ""}`}>{optionLabel(o)}</span>}
+                <div key={o} className="flex items-center gap-2 text-2xs text-fg-muted" title={t("param.share", { option: optionLabel(o), pct: Math.round(share * 100) })}>
+                  {swatches?.[o] ? <Swatch colors={swatches[o]} className="h-3 w-16 shrink-0" /> : <span className={`w-16 shrink-0 truncate ${isDrawn ? "text-fg" : ""}`}>{optionLabel(o)}</span>}
                   <ShareSlider
                     options={options}
                     option={o}
@@ -282,7 +280,7 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
                     onChange={(weights, record) => onChange(withVary({ kind: "weights", weights }), record)}
                     onCheckpoint={onCheckpoint}
                   />
-                  <span className={`w-8 shrink-0 text-right font-mono tabular-nums ${share === 0 ? "text-zinc-600" : isDrawn ? "text-zinc-100" : ""}`}>{Math.round(share * 100)}%</span>
+                  <span className={`w-8 shrink-0 text-right font-mono tabular-nums ${share === 0 ? "text-fg-disabled" : isDrawn ? "text-fg" : ""}`}>{Math.round(share * 100)}%</span>
                   <input
                     type="number"
                     className={`${input} w-12 font-mono`}
@@ -306,13 +304,13 @@ export function ParamRow({ name, spec, setting, resolved, swatches, onChange, on
         <div className="flex items-center gap-2">
           <input
             type="color"
-            className="h-6 w-10 cursor-pointer rounded bg-transparent"
+            className="h-6 w-10 cursor-pointer rounded-control bg-transparent"
             value={String(value)}
             aria-label={spec.label}
             onPointerDown={onCheckpoint}
             onChange={(e) => onChange(withValue(e.target.value), false)}
           />
-          <span className="font-mono text-xs text-zinc-400">{String(value)}</span>
+          <span className="font-mono text-xs text-fg-muted">{String(value)}</span>
         </div>
       )}
     </div>

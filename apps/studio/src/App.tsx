@@ -1,5 +1,6 @@
 import type { ArtDocument, LayerScript, ParamSetting } from "@tramaloom/core";
 import { defaultRegistry, ENGINE_VERSION, layerDef, SCRIPT_API, SCRIPT_MODULE, starterDocument } from "@tramaloom/core";
+import type { CSSProperties } from "react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useShortcuts } from "./hooks/useShortcuts.ts";
 import { useUrlSync } from "./hooks/useUrlSync.ts";
@@ -27,6 +28,7 @@ import { parseScriptParams } from "./state/schema.ts";
 import { MAX_LAYERS } from "./state/limits.ts";
 import { approveScripts, unapprovedScripts, useTrustVersion } from "./sandbox/trust.ts";
 import { errorText } from "./i18n/errors.ts";
+import { threadColor } from "./design/threads.ts";
 
 // Overlays load on demand, so the first paint does not wait for them. The Edition panel is the
 // heaviest: its Mint tab carries the whole player. All are fetched once the page is idle.
@@ -283,7 +285,7 @@ export function App() {
     dispatch({ type: "setParam", layerId, name, setting, record });
 
   return (
-    <div className="flex h-dvh flex-col bg-zinc-950 text-zinc-200">
+    <div className="flex h-dvh flex-col bg-app text-fg">
       <div className="contents" inert={behind}>
       <Toolbar
         name={state.doc.name}
@@ -334,16 +336,16 @@ export function App() {
         <aside
           id="sheet-layers"
           inert={behind}
-          className={`panel-scroll order-2 h-[40dvh] shrink-0 overflow-y-auto border-t border-zinc-800 bg-zinc-900 md:order-1 md:block md:h-auto md:w-60 md:border-r md:border-t-0 md:bg-zinc-900/60 ${sheet === "layers" ? "block" : "hidden"}`}
+          className={`panel-scroll order-2 h-[40dvh] shrink-0 overflow-y-auto border-t border-line bg-surface-1 md:order-1 md:block md:h-auto md:w-60 md:border-r md:border-t-0 md:bg-surface-1 ${sheet === "layers" ? "block" : "hidden"}`}
         >
           <LayerStack doc={state.doc} selectedId={state.selectedId} dispatch={dispatch} notRunning={notRunning} onAddScript={() => setOverlay("scriptStart")} />
         </aside>
         <div className="order-1 flex min-h-0 min-w-0 flex-1 flex-col md:order-2">
         <main
           ref={viewportRef}
-          className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#27272a_0,#09090b_70%)]"
+          className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden stage"
         >
-          <canvas ref={canvasRef} className="rounded shadow-2xl shadow-black/60" />
+          <canvas ref={canvasRef} className="rounded-control shadow-high" />
           {tiled && (
             <TilePreview
               source={canvasRef}
@@ -360,7 +362,7 @@ export function App() {
           )}
           <button
             type="button"
-            className={`absolute bottom-3 right-3 z-20 rounded px-2 py-1 text-[11px] ring-1 ${tiled ? "bg-sky-700 text-white ring-sky-500" : "bg-zinc-900/80 text-zinc-300 ring-zinc-700 hover:bg-zinc-800"}`}
+            className={`btn absolute bottom-3 right-3 z-20 text-2xs shadow-mid ring-1 ${tiled ? "btn-primary ring-transparent" : "bg-surface-2/90 ring-line-strong"}`}
             aria-pressed={tiled}
             onClick={() => setTiled((x) => !x)}
             title={t("app.tileHint")}
@@ -369,7 +371,7 @@ export function App() {
           </button>
           {debug && <DebugPanel hash={state.hash} info={info} />}
           {info.error && !debug && (
-            <div className="absolute bottom-3 left-3 rounded bg-red-950/90 px-2 py-1 text-xs text-red-300">{info.error}</div>
+            <div className="absolute bottom-3 left-3 rounded-control bg-danger-soft px-2 py-1 text-xs text-danger">{info.error}</div>
           )}
           <Suspense fallback={null}>
           {overlay === "mutate" && (
@@ -424,28 +426,28 @@ export function App() {
           </Suspense>
           {overlay === "welcome" && <Welcome onClose={() => setOverlay("none")} onPresets={() => setOverlay("library")} />}
           {untrusted.length > 0 && untrustedKey !== keptHidden && (
-            <div role="region" aria-label={t("app.codeRegion")} className="absolute inset-x-3 top-3 z-20 mx-auto max-w-xl rounded-lg border border-amber-500/40 bg-zinc-900/95 p-3 text-xs text-zinc-200 shadow-xl shadow-black/50">
-              <p className="font-semibold text-amber-200">{t("app.codeTitle")}</p>
-              <p className="mt-1 leading-relaxed text-zinc-300">
+            <div role="region" aria-label={t("app.codeRegion")} className="absolute inset-x-3 top-3 z-20 mx-auto max-w-xl animate-pop rounded-dialog border border-warn/40 bg-surface-2 p-3 text-xs text-fg shadow-high">
+              <p className="font-semibold text-warn">{t("app.codeTitle")}</p>
+              <p className="mt-1 leading-relaxed text-fg-muted">
                 {untrusted.length === 1 ? t("app.codeOne") : t("app.codeMany", { n: untrusted.length })}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button type="button" className="rounded bg-sky-700 px-2.5 py-1 text-white hover:bg-sky-600" onClick={() => approveScripts(untrusted)}>
+                <button type="button" className="btn btn-primary" onClick={() => approveScripts(untrusted)}>
                   {t("app.runCode")}
                 </button>
                 {firstUntrusted && (
-                  <button type="button" className="rounded bg-zinc-800 px-2.5 py-1 hover:bg-zinc-700" onClick={() => setEditingId(firstUntrusted.id)}>
+                  <button type="button" className="btn btn-solid" onClick={() => setEditingId(firstUntrusted.id)}>
                     {t("app.showCode")}
                   </button>
                 )}
-                <button type="button" className="rounded px-2.5 py-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100" onClick={() => setKeptHidden(untrustedKey)}>
+                <button type="button" className="btn" onClick={() => setKeptHidden(untrustedKey)}>
                   {t("app.keepHidden")}
                 </button>
               </div>
             </div>
           )}
           {toast && (
-            <div className="absolute top-3 z-40 rounded-full bg-zinc-800/95 px-3 py-1 text-xs text-zinc-200 shadow">{toast}</div>
+            <div key={toast} className="toast absolute top-3 z-40">{toast}</div>
           )}
         </main>
         {editingLayer && (
@@ -491,7 +493,8 @@ export function App() {
         <aside
           id="sheet-params"
           inert={behind}
-          className={`panel-scroll order-3 h-[40dvh] shrink-0 overflow-y-auto border-t border-zinc-800 bg-zinc-900 md:block md:h-auto md:w-80 md:border-l md:border-t-0 md:bg-zinc-900/60 ${sheet === "params" ? "block" : "hidden"}`}
+          style={{ "--thread": threadColor(state.doc.layers.findIndex((l) => l.id === state.selectedId)) } as CSSProperties}
+          className={`panel-scroll order-3 h-[40dvh] shrink-0 overflow-y-auto border-t border-line bg-surface-1 md:block md:h-auto md:w-80 md:border-l md:border-t-0 md:bg-surface-1 ${sheet === "params" ? "block" : "hidden"}`}
         >
           <ParamPanel
             layer={selected}
@@ -509,7 +512,7 @@ export function App() {
           />
           <ScrollHints />
         </aside>
-        <nav inert={behind} aria-label={t("app.panels")} className="order-4 flex shrink-0 border-t border-zinc-800 bg-zinc-900 md:hidden">
+        <nav inert={behind} aria-label={t("app.panels")} className="order-4 flex shrink-0 border-t border-line bg-surface-1 md:hidden">
           {(
             [
               ["layers", t("app.panelLayers"), "sheet-layers"],
@@ -519,7 +522,7 @@ export function App() {
             <button
               key={id}
               type="button"
-              className={`flex-1 truncate px-3 py-2.5 text-xs ${sheet === id ? "bg-zinc-800 text-white" : "text-zinc-400"}`}
+              className={`flex-1 truncate px-3 py-2.5 text-xs ${sheet === id ? "bg-control text-fg" : "text-fg-muted"}`}
               aria-expanded={sheet === id}
               aria-controls={controls}
               onClick={() => setSheet((s) => (s === id ? null : id))}

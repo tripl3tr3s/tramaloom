@@ -77,21 +77,23 @@ export function ParamPanel({ layer, resolved, onChange, onCheckpoint, onResetPar
   const ct = useCoreText();
   const [collapsed, toggle] = useCollapsed();
   const [showHelp, toggleHelp] = useShowHelp();
-  if (!layer) return <p className="p-3 text-xs text-zinc-500">{t("panel.selectLayer")}</p>;
+  if (!layer) return <p className="p-3 text-xs text-fg-subtle">{t("panel.selectLayer")}</p>;
   const def = layerDef(defaultRegistry, layer);
-  if (!def) return <p className="p-3 text-xs text-red-400">{t("panel.unknownModule", { module: layer.module })}</p>;
+  if (!def) return <p className="p-3 text-xs text-danger">{t("panel.unknownModule", { module: layer.module })}</p>;
   const changed = Object.entries(def.params).some(([name, spec]) => !isDefaultSetting(spec, layer.params[name]));
   // A script layer's name and settings are its author's own words; a built-in's follow the studio's language.
   const builtin = layer.module !== SCRIPT_MODULE;
   const heading = builtin ? ct.moduleLabel(def.id, def.label) : def.label;
   return (
     <div className="pb-24 pl-4 pr-3">
-      <div className="flex items-baseline justify-between gap-2 pt-3">
-        <h2 className="text-sm font-semibold text-zinc-100">{heading}</h2>
+      {/* data-selected: the thread stripe shows full height, matching the selected layer's row. */}
+      <div className="flex items-center justify-between gap-2 pt-3" data-selected>
+        <span className="thread-stripe h-4" aria-hidden="true" />
+        <h2 className="text-sm font-semibold text-fg">{heading}</h2>
         <span className="flex-1" />
         <button
           type="button"
-          className={`rounded px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500 ${showHelp ? "bg-zinc-700 text-white" : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"}`}
+          className={`rounded-control px-1.5 py-0.5 text-2xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus ${showHelp ? "bg-control-hover text-fg" : "text-fg-muted hover:bg-control hover:text-fg"}`}
           aria-pressed={showHelp}
           onClick={toggleHelp}
           title={t("panel.helpHint")}
@@ -100,7 +102,7 @@ export function ParamPanel({ layer, resolved, onChange, onCheckpoint, onResetPar
         </button>
         <button
           type="button"
-          className="rounded px-1.5 py-0.5 text-[11px] text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500"
+          className="rounded-control px-1.5 py-0.5 text-2xs text-fg-muted hover:bg-control hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus"
           onClick={() => (layer.module === SCRIPT_MODULE ? onEditScript(layer.id) : onViewCode(def.id, heading, layer.id))}
           title={layer.module === SCRIPT_MODULE ? t("panel.editCodeHint") : t("panel.codeHint")}
         >
@@ -109,7 +111,7 @@ export function ParamPanel({ layer, resolved, onChange, onCheckpoint, onResetPar
         {/* aria-disabled, not disabled: the button would drop focus to <body> the moment it disabled itself. */}
         <button
           type="button"
-          className="rounded px-1.5 py-0.5 text-[11px] text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500 aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:bg-transparent aria-disabled:hover:text-zinc-400"
+          className="rounded-control px-1.5 py-0.5 text-2xs text-fg-muted hover:bg-control hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:bg-transparent aria-disabled:hover:text-fg-muted"
           aria-disabled={!changed}
           onClick={() => changed && onResetLayer(layer.id)}
           title={changed ? t("panel.resetAllHint") : t("panel.allDefault")}
@@ -117,11 +119,11 @@ export function ParamPanel({ layer, resolved, onChange, onCheckpoint, onResetPar
           {t("panel.resetAll")}
         </button>
       </div>
-      <p className="mb-2 text-[11px] leading-snug text-zinc-500">{ct.moduleDescription(def.id, def.description)}</p>
+      <p className="mb-2 text-2xs leading-snug text-fg-subtle">{ct.moduleDescription(def.id, def.description)}</p>
       {problem && (
-        <div role="status" className="mb-2 flex flex-col items-start gap-1.5 rounded border border-amber-500/30 bg-amber-500/10 px-2 py-1.5 text-[11px] leading-snug text-amber-200">
+        <div role="status" className="mb-2 flex flex-col items-start gap-1.5 rounded-control border border-warn/40 bg-warn-soft px-2 py-1.5 text-2xs leading-snug text-warn">
           {problem.message}
-          <button type="button" className="rounded bg-amber-500/20 px-2 py-0.5 text-amber-100 hover:bg-amber-500/30" onClick={problem.onFix}>
+          <button type="button" className="rounded-control bg-warn-soft px-2 py-0.5 font-semibold text-warn ring-1 ring-warn/40 hover:ring-warn" onClick={problem.onFix}>
             {problem.fix}
           </button>
         </div>
@@ -165,7 +167,7 @@ export function ParamPanel({ layer, resolved, onChange, onCheckpoint, onResetPar
           <section key={title} className="mt-1 scroll-mt-2" data-section={ct.group(title)}>
             <button
               type="button"
-              className="flex w-full items-center gap-1.5 rounded py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-zinc-500 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500"
+              className="flex w-full items-center gap-1.5 rounded-control py-1.5 text-left text-2xs font-semibold uppercase tracking-wider text-fg-subtle hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus"
               aria-expanded={open}
               aria-controls={bodyId}
               onClick={() => toggle(key)}
@@ -175,7 +177,7 @@ export function ParamPanel({ layer, resolved, onChange, onCheckpoint, onResetPar
               </span>
               <span className="flex-1">{ct.group(title)}</span>
               {!open && changedCount > 0 && (
-                <span className="rounded bg-zinc-800 px-1.5 py-px text-[10px] font-normal normal-case tracking-normal text-sky-300">
+                <span className="rounded-control bg-control px-1.5 py-px text-[10px] font-normal normal-case tracking-normal text-accent-fg">
                   {t("panel.changed", { n: changedCount })}
                 </span>
               )}

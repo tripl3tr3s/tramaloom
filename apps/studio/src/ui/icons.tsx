@@ -114,3 +114,22 @@ export const PinIcon = () => (
     <path d="M6 2h4M7 2v4L4.5 9h7L9 6V2M8 9v5" />
   </Icon>
 );
+
+/** Two arrows chasing round: a new random seed. */
+export const RerollIcon = () => (
+  <Icon>
+    <path d="M13 6.5A5 5 0 0 0 3.6 5M3 9.5A5 5 0 0 0 12.4 11" />
+    <path d="M13 3v3.5H9.5M3 13V9.5h3.5" />
+  </Icon>
+);
+
+/** The studio's mark: the app icon's woven grid, in four of the thread colors. */
+export const BrandMark = () => (
+  <svg width={18} height={18} viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="7" height="7" rx="1.5" fill="var(--thread-1)" />
+    <rect x="10" y="1" width="7" height="7" rx="1.5" fill="var(--thread-2)" />
+    <rect x="1" y="10" width="7" height="7" rx="1.5" fill="var(--thread-4)" />
+    <rect x="10" y="10" width="7" height="7" rx="1.5" fill="var(--thread-3)" />
+    <path d="M4.5 13.5h9v-9" fill="none" stroke="var(--fg)" strokeWidth="1.4" strokeLinecap="round" />
+  </svg>
+);

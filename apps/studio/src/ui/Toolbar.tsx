@@ -1,6 +1,6 @@
 import { normaliseHash } from "@tramaloom/core";
 import { useEffect, useRef, useState } from "react";
-import { ChevronIcon, LinkIcon, StarIcon } from "./icons.tsx";
+import { BrandMark, ChevronIcon, LinkIcon, RerollIcon, StarIcon } from "./icons.tsx";
 import { useLang } from "../i18n/i18n.tsx";
 import { Menu } from "./Menu.tsx";
 
@@ -35,9 +35,8 @@ interface Props {
   readonly onLearn: () => void;
 }
 
-const btn =
-  "rounded px-2 py-1 text-xs text-zinc-300 hover:bg-zinc-700 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent pointer-coarse:py-1.5";
-const sep = <span className="mx-1 h-4 w-px bg-zinc-700 max-md:hidden" />;
+const btn = "btn";
+const sep = <span className="divider-v max-md:hidden" />;
 /** Desktop only: on phones these live in the More menu. */
 const wide = "max-md:hidden";
 /** Phones: seed controls go to a second row (same order value keeps their source order). */
@@ -47,6 +46,10 @@ export function Toolbar(p: Props) {
   const { lang, setLang, t } = useLang();
   const [draft, setDraft] = useState(p.hash);
   const fileRef = useRef<HTMLInputElement | null>(null);
+  // Bumped on each reroll: a new key replays the icon's one-shot spin.
+  const [spins, setSpins] = useState(0);
+  // Bumped when a seed is starred here, so a seed that loads already starred does not burst.
+  const [bursts, setBursts] = useState(0);
   useEffect(() => setDraft(p.hash), [p.hash]);
   const commitHash = () => {
     try {
@@ -57,17 +60,20 @@ export function Toolbar(p: Props) {
   };
 
   return (
-    <header className="flex flex-wrap items-center gap-1 border-b border-zinc-800 bg-zinc-900 px-3 py-1.5 max-md:gap-y-1.5 max-md:px-2">
-      <span className="mr-2 text-sm font-semibold tracking-tight text-white max-xl:hidden">Tramaloom</span>
+    <header className="flex flex-wrap items-center gap-1 border-b border-line bg-surface-1 px-3 py-1.5 max-md:gap-y-1.5 max-md:px-2">
+      <span className="mr-2 flex items-center gap-1.5 text-sm font-semibold tracking-tight text-fg">
+        <BrandMark />
+        <span className="max-xl:hidden">Tramaloom</span>
+      </span>
       <input
-        className="w-24 lg:w-28 xl:w-32 rounded bg-transparent max-md:min-w-0 max-md:flex-1 px-1.5 py-0.5 text-xs text-zinc-300 outline-none hover:bg-zinc-800 focus:bg-zinc-800"
+        className="w-24 lg:w-28 xl:w-32 rounded-control bg-transparent max-md:min-w-0 max-md:flex-1 px-1.5 py-0.5 text-xs text-fg-muted outline-none hover:bg-control focus:bg-control"
         value={p.name}
         onChange={(e) => p.onRename(e.target.value)}
         aria-label={t("toolbar.pieceName")}
       />
       {p.unsaved && (
         <span className="-ml-1 grid size-4 place-items-center" title={t("toolbar.unsavedHint")}>
-          <span className="size-1.5 rounded-full bg-amber-400" aria-hidden="true" />
+          <span className="size-1.5 rounded-full bg-mark" aria-hidden="true" />
           <span className="sr-only">{t("toolbar.unsaved")}</span>
         </span>
       )}
@@ -77,14 +83,25 @@ export function Toolbar(p: Props) {
       <button type="button" className={`${btn} ${row2}`} onClick={p.onPrev} disabled={!p.canPrev} title={t("toolbar.prevSeed")} aria-label={t("toolbar.prevSeed")}>
         ←
       </button>
-      <button type="button" className={`${btn} ${row2}`} onClick={p.onReroll} title={t("toolbar.rerollHint")}>
+      <button
+        type="button"
+        className={`${btn} ${row2}`}
+        onClick={() => {
+          setSpins((n) => n + 1);
+          p.onReroll();
+        }}
+        title={t("toolbar.rerollHint")}
+      >
+        <span key={spins} className={`inline-flex ${spins > 0 ? "animate-spin-once" : ""}`}>
+          <RerollIcon />
+        </span>
         {t("toolbar.reroll")}
       </button>
       <button type="button" className={`${btn} ${row2}`} onClick={p.onNext} title={t("toolbar.nextSeed")} aria-label={t("toolbar.nextSeed")}>
         →
       </button>
       <input
-        className="w-32 lg:w-28 rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 outline-none focus:text-zinc-100 focus:ring-1 focus:ring-sky-500 xl:w-48 max-md:order-last max-md:min-w-0 max-md:flex-1"
+        className="field w-32 lg:w-28 font-mono text-2xs text-fg-muted focus:text-fg xl:w-48 max-md:order-last max-md:min-w-0 max-md:flex-1"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commitHash}
@@ -94,13 +111,19 @@ export function Toolbar(p: Props) {
       />
       <button
         type="button"
-        className={`${btn} ${row2} ${p.favorite ? "text-amber-300 hover:text-amber-200" : ""}`}
-        onClick={p.onFavorite}
+        className={`${btn} ${row2} ${p.favorite ? "text-mark hover:text-mark" : ""}`}
+        onClick={() => {
+          if (!p.favorite) setBursts((n) => n + 1);
+          p.onFavorite();
+        }}
         aria-pressed={p.favorite}
         aria-label={t("toolbar.favourite")}
         title={p.favorite ? t("toolbar.unfavouriteHint") : t("toolbar.favouriteHint")}
       >
-        <StarIcon filled={p.favorite} />
+        {/* Starring plays a small burst; a new key replays it. */}
+        <span key={bursts} className={`inline-flex ${p.favorite && bursts > 0 ? "animate-burst" : ""}`}>
+          <StarIcon filled={p.favorite} />
+        </span>
       </button>
       {/* The same action as Export > Copy share link, next to the seed it shares. */}
       <button type="button" className={`${btn} ${row2}`} onClick={p.onCopyLink} aria-label={t("toolbar.copyLink")} title={t("toolbar.copyLinkHint")}>
@@ -124,12 +147,12 @@ export function Toolbar(p: Props) {
         {t("toolbar.learn")}
       </button>
       {/* Advanced: set apart and muted. Nothing in it is needed to make or export a picture. */}
-      <span className={`mx-1 h-4 w-px bg-zinc-800 ${wide}`} />
-      <button type="button" className={`${btn} ${wide} text-zinc-500`} onClick={p.onEdition} title={t("toolbar.editionHint")}>
+      <span className={`mx-1 h-4 w-px bg-line ${wide}`} />
+      <button type="button" className={`${btn} ${wide} text-fg-subtle`} onClick={p.onEdition} title={t("toolbar.editionHint")}>
         {t("toolbar.edition")}
       </button>
       <div className="flex-1 max-md:hidden" />
-      <label className={`${btn} ${wide} cursor-pointer has-[:focus-visible]:ring-1 has-[:focus-visible]:ring-sky-500`} title={t("toolbar.openHint")}>
+      <label className={`${btn} ${wide} cursor-pointer has-[:focus-visible]:ring-1 has-[:focus-visible]:ring-focus`} title={t("toolbar.openHint")}>
         {t("toolbar.open")}
         <input
           ref={fileRef}
@@ -147,7 +170,7 @@ export function Toolbar(p: Props) {
         label={t("toolbar.export")}
         title={t("toolbar.exportHint")}
         align="right"
-        triggerClass={`${btn} inline-flex items-center gap-1 bg-sky-700/80 text-white hover:bg-sky-600`}
+        triggerClass="btn btn-primary"
         trigger={
           <>
             {t("toolbar.export")} <ChevronIcon />

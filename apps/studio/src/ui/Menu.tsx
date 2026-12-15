@@ -115,11 +115,11 @@ export function Menu({ label, trigger, triggerClass, items, align = "left", disa
           role="menu"
           aria-label={label}
           onKeyDown={onMenuKey}
-          className={`panel-scroll absolute top-full z-50 mt-1 max-h-[calc(100dvh-7rem)] overflow-y-auto ${width} ${align === "right" ? "right-0" : "left-0"} rounded-md border border-zinc-700 bg-zinc-900 p-1 shadow-xl shadow-black/50`}
+          className={`panel-scroll absolute top-full z-50 mt-1 max-h-[calc(100dvh-7rem)] overflow-y-auto ${width} ${align === "right" ? "right-0" : "left-0"} menu`}
         >
           {items.map((item, i) => (
             <div key={item.label} role="none">
-              {item.separatorBefore && <div role="separator" className="my-1 h-px bg-zinc-800" />}
+              {item.separatorBefore && <div role="separator" className="divider my-1" />}
               <button
                 ref={(el) => {
                   itemRefs.current[i] = el;
@@ -128,7 +128,7 @@ export function Menu({ label, trigger, triggerClass, items, align = "left", disa
                 role="menuitem"
                 tabIndex={-1}
                 aria-disabled={item.disabled || undefined}
-                className={`flex w-full items-start gap-3 rounded px-2 py-1.5 text-left text-xs outline-none focus:bg-sky-900/60 ${item.disabled ? "cursor-default text-zinc-500" : "text-zinc-200 hover:bg-zinc-800"}`}
+                className="menu-item focus:bg-control-hover"
                 onClick={() => {
                   if (item.disabled) return;
                   close(true);
@@ -137,9 +137,9 @@ export function Menu({ label, trigger, triggerClass, items, align = "left", disa
               >
                 <span className="min-w-0 flex-1">
                   <span className="block">{item.label}</span>
-                  {item.description && <span className="mt-0.5 block text-[11px] leading-snug text-zinc-500">{item.description}</span>}
+                  {item.description && <span className="mt-0.5 block text-2xs leading-snug text-fg-subtle">{item.description}</span>}
                 </span>
-                {item.hint && <kbd className="shrink-0 font-sans text-[10px] text-zinc-500">{item.hint}</kbd>}
+                {item.hint && <kbd className="kbd shrink-0">{item.hint}</kbd>}
               </button>
             </div>
           ))}

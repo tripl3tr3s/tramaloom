@@ -133,3 +133,22 @@ export const BrandMark = () => (
     <path d="M4.5 13.5h9v-9" fill="none" stroke="var(--fg)" strokeWidth="1.4" strokeLinecap="round" />
   </svg>
 );
+
+/** The theme toggle's three states: a sun, a moon, and half of each for "follow the system". */
+export const ThemeIcon = ({ choice }: { readonly choice: "system" | "light" | "dark" }) => (
+  <Icon>
+    {choice === "light" ? (
+      <>
+        <circle cx="8" cy="8" r="2.8" />
+        <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" />
+      </>
+    ) : choice === "dark" ? (
+      <path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z" />
+    ) : (
+      <>
+        <circle cx="8" cy="8" r="5.5" />
+        <path d="M8 2.5v11a5.5 5.5 0 0 0 0-11z" fill="currentColor" />
+      </>
+    )}
+  </Icon>
+);

@@ -7,6 +7,13 @@ export const en = {
   "lang.label": "Language",
   "lang.switchTo": "Español",
 
+  // Theme
+  "theme.toggle": "Theme: {name}. Click to change",
+  "theme.menu": "Theme: {name}",
+  "theme.system": "follows the system",
+  "theme.light": "light",
+  "theme.dark": "dark",
+
   // Learn
   "learn.title": "Learn",
   "learn.tabs": "Learn sections",
@@ -562,6 +569,13 @@ export type MessageKey = keyof typeof en;
 export const es: { readonly [K in MessageKey]: string } = {
   "lang.label": "Idioma",
   "lang.switchTo": "English",
+
+  // Tema
+  "theme.toggle": "Tema: {name}. Haz clic para cambiarlo",
+  "theme.menu": "Tema: {name}",
+  "theme.system": "el del sistema",
+  "theme.light": "claro",
+  "theme.dark": "oscuro",
 
   "learn.title": "Aprender",
   "learn.tabs": "Secciones de Aprender",

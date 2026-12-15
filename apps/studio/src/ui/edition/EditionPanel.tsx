@@ -72,10 +72,10 @@ export function EditionPanel({ doc, hash, dispatch, onClose, notify }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={t("toolbar.edition")}
-      className="absolute inset-0 z-30 flex flex-col gap-3 overflow-auto bg-zinc-950 p-4 outline-none"
+      className="absolute inset-0 z-30 flex flex-col gap-3 overflow-auto bg-app p-4 outline-none"
     >
       <div className="flex flex-wrap items-center gap-1 text-xs">
-        <span className="mr-2 font-semibold text-white">{t("toolbar.edition")}</span>
+        <span className="mr-2 font-semibold text-fg">{t("toolbar.edition")}</span>
         <div role="tablist" className="flex gap-1">
           {TABS.map(([id, label]) => (
             <button
@@ -87,19 +87,19 @@ export function EditionPanel({ doc, hash, dispatch, onClose, notify }: Props) {
               aria-controls={`edition-panel-${id}`}
               tabIndex={tab === id ? 0 : -1}
               onClick={() => open(id)}
-              className={`rounded px-2 py-0.5 ${tab === id ? "bg-zinc-200 text-zinc-900" : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"}`}
+              className={`rounded-control px-2 py-0.5 ${tab === id ? "bg-accent font-semibold text-on-accent" : "text-fg-muted hover:bg-control hover:text-fg"}`}
             >
               {t(label)}
             </button>
           ))}
         </div>
         <div className="flex-1" />
-        <button type="button" className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300 hover:bg-zinc-700" onClick={close}>
+        <button type="button" className="btn btn-solid" onClick={close}>
           {t("common.doneEsc")}
         </button>
       </div>
       {/* Advanced on purpose: none of this is needed to make a picture and save it. */}
-      <p className="text-[11px] leading-snug text-zinc-500">{t("edition.intro")}</p>
+      <p className="text-2xs leading-snug text-fg-subtle">{t("edition.intro")}</p>
       {TABS.map(([id]) =>
         visited.has(id) ? (
           <div

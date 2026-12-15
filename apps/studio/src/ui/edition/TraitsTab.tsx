@@ -15,7 +15,7 @@ interface Props {
   readonly dispatch: (a: Action) => void;
 }
 
-const field = "rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-100 outline-none focus:ring-1 focus:ring-sky-500";
+const field = "field";
 
 interface Source {
   readonly key: string;
@@ -105,7 +105,7 @@ function TraitEditor({
   };
 
   return (
-    <div className="rounded-lg border border-zinc-800 p-3">
+    <div className="rounded-dialog border border-line p-3">
       <div className="flex flex-wrap items-center gap-2">
         <input
           className={`${field} w-32 font-semibold`}
@@ -135,19 +135,19 @@ function TraitEditor({
             </option>
           ))}
         </select>
-        {src && !src.varying && <span className="text-[11px] text-amber-300">{t("traits.fixed")}</span>}
+        {src && !src.varying && <span className="text-2xs text-warn">{t("traits.fixed")}</span>}
         <div className="flex-1" />
-        <button type="button" className="rounded px-1.5 text-[11px] text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200" onClick={onRemove}>
+        <button type="button" className="rounded-control px-1.5 text-2xs text-fg-subtle hover:bg-control hover:text-fg" onClick={onRemove}>
           {t("traits.remove")}
         </button>
       </div>
 
       {numeric && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-2xs text-fg-muted">
           <span>{t("traits.bins")}</span>
           {bins.map((b, i) => (
             // Keyed by content: when the bins change underneath, the fields remount with the real values.
-            <span key={`${i}:${b.label}:${b.upTo ?? ""}`} className="flex items-center gap-1 rounded bg-zinc-900 px-1 py-0.5">
+            <span key={`${i}:${b.label}:${b.upTo ?? ""}`} className="flex items-center gap-1 rounded-control bg-surface-1 px-1 py-0.5">
               <input
                 className={`${field} w-20`}
                 defaultValue={b.label}
@@ -186,7 +186,7 @@ function TraitEditor({
           {bins.length < MAX_BINS && (
             <button
               type="button"
-              className="rounded bg-zinc-800 px-1.5 hover:bg-zinc-700"
+              className="rounded-control bg-control px-1.5 hover:bg-control-hover"
               onClick={() => {
                 const last = bins[bins.length - 1];
                 if (!last) return setBins(defaultBins(doc, trait.layerId, trait.param, binNames));
@@ -203,16 +203,16 @@ function TraitEditor({
             </button>
           )}
           {bins.length > 0 && (
-            <button type="button" className="rounded px-1.5 hover:bg-zinc-800" onClick={() => setBins(bins.length > 1 ? [...bins.slice(0, -2), ...bins.slice(-1)] : [])}>
+            <button type="button" className="rounded-control px-1.5 hover:bg-control" onClick={() => setBins(bins.length > 1 ? [...bins.slice(0, -2), ...bins.slice(-1)] : [])}>
               {t("traits.removeBin")}
             </button>
           )}
-          {bins.length === 0 && <span className="text-zinc-500">{t("traits.noBins")}</span>}
+          {bins.length === 0 && <span className="text-fg-subtle">{t("traits.noBins")}</span>}
         </div>
       )}
 
-      {nameError && <p className="mt-1 text-[11px] text-red-300">{nameError}</p>}
-      {!src && <p className="mt-1 text-[11px] text-amber-300">{t("traits.gone")}</p>}
+      {nameError && <p className="mt-1 text-2xs text-danger">{nameError}</p>}
+      {!src && <p className="mt-1 text-2xs text-warn">{t("traits.gone")}</p>}
 
       <div className="mt-3 space-y-1">
         {weights ? (
@@ -231,12 +231,12 @@ function TraitEditor({
               const shown = String(traitLabel(trait, toValue(k)));
               const share = total > 0 ? Math.max(0, w) / total : 0;
               return (
-                <div key={k} className="flex items-center gap-2 text-[11px]">
-                  <span className="w-24 truncate text-zinc-300" title={shown === k ? k : `${k}: ${shown}`}>
+                <div key={k} className="flex items-center gap-2 text-2xs">
+                  <span className="w-24 truncate text-fg-muted" title={shown === k ? k : `${k}: ${shown}`}>
                     {shown === k ? k : `${k} (${shown})`}
                   </span>
                   <ShareBar share={share} />
-                  <span className="w-14 text-right tabular-nums text-zinc-400">{pct(share)}</span>
+                  <span className="w-14 text-right tabular-nums text-fg-muted">{pct(share)}</span>
                   <input
                     type="number"
                     min={0}
@@ -260,24 +260,24 @@ function TraitEditor({
           })()
         ) : expected ? (
           Object.entries(expected.shares).map(([value, share]) => (
-            <div key={value} className="flex items-center gap-2 text-[11px]">
-              <span className="w-24 truncate text-zinc-300" title={value}>
+            <div key={value} className="flex items-center gap-2 text-2xs">
+              <span className="w-24 truncate text-fg-muted" title={value}>
                 {value}
               </span>
               <ShareBar share={share} />
-              <span className="w-14 text-right tabular-nums text-zinc-400">
+              <span className="w-14 text-right tabular-nums text-fg-muted">
                 {expected.exact ? "" : "~"}
                 {pct(share)}
               </span>
             </div>
           ))
         ) : (
-          <p className="text-[11px] text-zinc-500">{t("traits.continuous")}</p>
+          <p className="text-2xs text-fg-subtle">{t("traits.continuous")}</p>
         )}
-        {weights && total0(weights) && <p className="text-[11px] text-amber-300">{t("traits.allZero")}</p>}
+        {weights && total0(weights) && <p className="text-2xs text-warn">{t("traits.allZero")}</p>}
         {weights && (
-          <p className="text-[10px] text-zinc-500">
-            {t("traits.weightsNote")} <span className="text-amber-200/80">{t("traits.weightsSettle")}</span> {t("traits.weightsKeep")}
+          <p className="text-[10px] text-fg-subtle">
+            {t("traits.weightsNote")} <span className="text-warn">{t("traits.weightsSettle")}</span> {t("traits.weightsKeep")}
           </p>
         )}
       </div>
@@ -313,17 +313,17 @@ export function TraitsTab({ doc, hash, dispatch }: Props) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-zinc-400">{t("traits.thisSeed")}</span>
+        <span className="text-fg-muted">{t("traits.thisSeed")}</span>
         {Object.entries(current).map(([k, v]) => (
-          <span key={k} className="rounded bg-zinc-800 px-1.5 py-0.5 text-zinc-200">
+          <span key={k} className="rounded-control bg-control px-1.5 py-0.5 text-fg">
             {k}: {String(v)}
           </span>
         ))}
-        {traits.length === 0 && <span className="text-zinc-500">{t("traits.none")}</span>}
+        {traits.length === 0 && <span className="text-fg-subtle">{t("traits.none")}</span>}
       </div>
-      <p className="text-[11px] text-zinc-500">
+      <p className="text-2xs text-fg-subtle">
         {t("traits.about")}
-        {traits.length > 8 && <span className="text-amber-300">{t("traits.tooMany")}</span>}
+        {traits.length > 8 && <span className="text-warn">{t("traits.tooMany")}</span>}
       </p>
       {traits.map((trait, i) => (
         <TraitEditor
@@ -352,7 +352,7 @@ export function TraitsTab({ doc, hash, dispatch }: Props) {
       ))}
       <button
         type="button"
-        className="rounded bg-zinc-800 px-2 py-1 text-xs hover:bg-zinc-700 disabled:opacity-40"
+        className="btn btn-solid"
         onClick={add}
         disabled={traits.length >= MAX_TRAITS || all.length === 0}
       >

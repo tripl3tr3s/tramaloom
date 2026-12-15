@@ -5,6 +5,9 @@
  * Add a role in semantic.css first, then map it here.
  */
 @theme inline {
+  /* Only roles are colors: Tailwind's own palette (zinc-800, sky-500, white...) is switched off. */
+  --color-*: initial;
+
   --color-app: var(--bg-app);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
@@ -36,6 +39,8 @@
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-mark: var(--mark);
+  --color-paper: var(--paper);
+  --color-thumb: var(--thumb);
 
   --color-thread-1: var(--thread-1);
   --color-thread-2: var(--thread-2);

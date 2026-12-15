@@ -23,9 +23,10 @@ const theme = EditorView.theme(
     ".cm-scroller": { fontFamily: "var(--font-code)", lineHeight: "1.6" },
     ".cm-gutters": { backgroundColor: "transparent", color: "var(--fg-subtle)", border: "none" },
     ".cm-content": { caretColor: "var(--accent)" },
+    ".cm-cursor, .cm-dropCursor": { borderLeftColor: "var(--accent)" },
     ".cm-selectionBackground, &.cm-focused .cm-selectionBackground": { backgroundColor: "var(--selection) !important" },
   },
-  { dark: true },
+  // No { dark: true }: every color above is a role, so one theme serves light and dark.
 );
 
 /** Colors and layout shared by the code viewer and the script editor. */

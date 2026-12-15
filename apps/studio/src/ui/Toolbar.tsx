@@ -1,6 +1,7 @@
 import { normaliseHash } from "@tramaloom/core";
 import { useEffect, useRef, useState } from "react";
-import { BrandMark, ChevronIcon, LinkIcon, RerollIcon, StarIcon } from "./icons.tsx";
+import { BrandMark, ChevronIcon, LinkIcon, RerollIcon, StarIcon, ThemeIcon } from "./icons.tsx";
+import { nextThemeChoice, useTheme } from "../design/theme.ts";
 import { useLang } from "../i18n/i18n.tsx";
 import { Menu } from "./Menu.tsx";
 
@@ -44,6 +45,9 @@ const row2 = "max-md:order-last";
 
 export function Toolbar(p: Props) {
   const { lang, setLang, t } = useLang();
+  const { choice, setChoice } = useTheme();
+  const themeName = t(choice === "system" ? "theme.system" : choice === "light" ? "theme.light" : "theme.dark");
+  const cycleTheme = () => setChoice(nextThemeChoice(choice));
   const [draft, setDraft] = useState(p.hash);
   const fileRef = useRef<HTMLInputElement | null>(null);
   // Bumped on each reroll: a new key replays the icon's one-shot spin.
@@ -201,6 +205,7 @@ export function Toolbar(p: Props) {
             { label: t("toolbar.edition"), description: t("toolbar.editionDesc"), onSelect: p.onEdition },
             { label: t("toolbar.openDoc"), description: t("toolbar.openDocDesc"), separatorBefore: true, onSelect: () => fileRef.current?.click() },
             { label: t("lang.switchTo"), separatorBefore: true, onSelect: () => setLang(lang === "es" ? "en" : "es") },
+            { label: t("theme.menu", { name: themeName }), onSelect: cycleTheme },
             { label: t("toolbar.debugPanel"), separatorBefore: true, onSelect: p.onToggleDebug },
             { label: t("toolbar.shortcuts"), onSelect: p.onShortcuts },
           ]}
@@ -210,6 +215,9 @@ export function Toolbar(p: Props) {
       {/* A developer tool: G opens it at any width; the button only where there is room. */}
       <button type="button" className={`${btn} ${wide} max-xl:hidden`} onClick={p.onToggleDebug} title={t("toolbar.debugHint")}>
         {t("toolbar.debug")}
+      </button>
+      <button type="button" className={`${btn} icon-btn ${wide}`} onClick={cycleTheme} aria-label={t("theme.toggle", { name: themeName })} title={t("theme.toggle", { name: themeName })}>
+        <ThemeIcon choice={choice} />
       </button>
       <button type="button" className={`${btn} ${wide}`} onClick={p.onShortcuts} aria-label={t("toolbar.shortcuts")} title={t("toolbar.shortcutsHint")}>
         ?

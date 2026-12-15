@@ -93,8 +93,7 @@ export function PlotterTab({ doc: piece, hash, notify }: { readonly doc: ArtDocu
         ) : out instanceof Error ? (
           <p className="text-danger">{t("plot.failed", { error: out.message })}</p>
         ) : preview ? (
-          // White on purpose: the preview stands for the paper, not for studio chrome.
-          <img src={preview} alt={t("plot.previewAlt", { paper: paperLabel(opts.paper) })} className="max-h-[60vh] w-auto bg-white shadow-mid" />
+                    <img src={preview} alt={t("plot.previewAlt", { paper: paperLabel(opts.paper) })} className="max-h-[60vh] w-auto bg-paper shadow-mid" />
         ) : null}
       </div>
       <div className="space-y-3">

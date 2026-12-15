@@ -7,11 +7,11 @@
  */
 
 /*
- * The studio is dark only until every screen is on tokens; then :root becomes "light dark"
- * (follow the system). [data-theme] forces a theme on the page or on any subtree.
+ * The page follows the system; [data-theme] forces a theme on the page (the studio's theme
+ * toggle, src/design/theme.ts) or on any subtree (the style page).
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 }
 [data-theme="light"] {
   color-scheme: light;
@@ -70,6 +70,8 @@
   --success-soft: light-dark(var(--mint-100), var(--mint-900));
   /* Slider thumbs: bright in both themes, ringed in accent. */
   --thumb: light-dark(var(--white), var(--cream-200));
+  /* The plotter preview's paper: white in both themes, because the paper is. */
+  --paper: light-dark(var(--white), var(--white));
   /* The favourite star and the unsaved dot. */
   --mark: light-dark(var(--saffron-600), var(--saffron-400));
 

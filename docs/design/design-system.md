@@ -29,7 +29,10 @@ All in `apps/studio/src/design/`, imported in this order by `src/styles.css`:
 3. **Contrast is tested.** `apps/studio/test/design-tokens.test.ts` resolves every role in both
    themes and checks WCAG: text pairs 4.5:1, marks and focus rings 3:1. A new text or mark role
    goes into its pair list.
-4. **Art is not chrome.** Colors that end up in a picture (module defaults, lesson code, the
+4. **Raw colors fail the tests.** Tailwind's own palette is switched off in `theme.css`, so
+   `bg-zinc-800` draws nothing. `apps/studio/test/raw-colors.test.ts` fails on any palette
+   class, and on any hex color outside the few files that draw art.
+5. **Art is not chrome.** Colors that end up in a picture (module defaults, lesson code, the
    exported contact sheet) are not tokens and do not follow the theme.
 
 ## Roles and their utilities
@@ -53,6 +56,8 @@ All in `apps/studio/src/design/`, imported in this order by `src/styles.css`:
 | `--selection` | `bg-selection` | Text selection |
 | `--warn`, `--danger`, `--success` (+ `-soft`) | `text-warn`, `bg-warn-soft`, ... | Status text and its background |
 | `--mark` | `text-mark`, `bg-mark` | The favourite star, the unsaved dot |
+| `--thumb` | (CSS) | Slider thumbs |
+| `--paper` | `bg-paper` | The plotter preview's paper: white in both themes |
 | `--thread-1` ... `--thread-5` | `bg-thread-1` ... | Layer color-coding, by position, cycling. Marks only, never text |
 | `--syntax-*` | (CodeMirror theme) | Code editor highlighting |
 
@@ -101,9 +106,12 @@ theme, set `data-theme="light"` (or `"dark"`) on it, not just `color-scheme`. Th
 polyfills `light-dark()` for older browsers with variables that resolve where a role is
 declared, so the roles are declared again on every `[data-theme]` element.
 
-The studio ships dark only while its screens move onto tokens. Once they all have, `:root` will
-follow the system (`color-scheme: light dark`), and a toggle will store a choice as
-`[data-theme="light" | "dark"]`.
+The studio follows the system (`:root { color-scheme: light dark }`). The theme button in the
+toolbar (and "Theme" in the phone menu) cycles system, light and dark, and stores a choice in
+`localStorage["tramaloom.theme"]` as `<html data-theme>`. `public/theme-boot.js` applies a stored
+choice before the first paint, so the page never flashes the other theme. It is a separate file
+because the content security policy allows no inline scripts. `src/design/theme.ts` keeps the
+attribute and the browser bar color in step afterwards.
 
 ## Motion
 

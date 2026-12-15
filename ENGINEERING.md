@@ -28,6 +28,7 @@ This process was adopted on 2026-12-13. Work before PR #1 (2026-12-02) was commi
 
 | Date | Decision | Status |
 | --- | --- | --- |
+| 2026-12-14 | [CSS tokens with Tailwind, both themes from one definition](docs/decisions/2026-12-14-design-tokens.md) | Accepted |
 | 2026-12-13 | [Docs-only pull requests skip the e2e tests](docs/decisions/2026-12-13-docs-prs-skip-e2e.md) | Accepted |
 | 2026-12-13 | [Require a pull request and green CI to change main](docs/decisions/2026-12-13-protect-main-with-ci.md) | Accepted |
 | 2026-12-13 | [Dependency updates wait for the maintainer](docs/decisions/2026-12-13-no-dependency-automerge.md) | Accepted |

@@ -57,8 +57,8 @@ export default defineConfig(({ mode }) => ({
         name: "Tramaloom",
         short_name: "Tramaloom",
         description: "Open-source studio for grid and tile generative art.",
-        theme_color: "#09090b",
-        background_color: "#09090b",
+        theme_color: "#070d16",
+        background_color: "#070d16",
         display: "standalone",
         start_url: ".",
         icons: [

@@ -1,12 +1,17 @@
 @import "tailwindcss";
+/* The design system, in tier order: primitives, roles, the Tailwind bridge, motion. */
+@import "./design/tokens.css";
+@import "./design/semantic.css";
+@import "./design/theme.css";
+@import "./design/motion.css";
 
 :root {
-  color-scheme: dark;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
 }
 body {
   margin: 0;
-  background: #09090b;
+  background: var(--bg-app);
+  color: var(--fg);
 }
 
 /* Sliders drawn with plain elements (VaryRange, ShareSlider): the track takes the pointer. */

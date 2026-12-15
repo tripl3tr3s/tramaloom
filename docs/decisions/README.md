@@ -8,6 +8,7 @@ Records marked "retroactive" were written on 2026-12-13 from commits, pull reque
 
 | Date | Decision | Status |
 | --- | --- | --- |
+| 2026-12-14 | [CSS tokens with Tailwind, both themes from one definition](2026-12-14-design-tokens.md) | Accepted |
 | 2026-12-13 | [Docs-only pull requests skip the e2e tests](2026-12-13-docs-prs-skip-e2e.md) | Accepted |
 | 2026-12-13 | [Require a pull request and green CI to change main](2026-12-13-protect-main-with-ci.md) | Accepted |
 | 2026-12-13 | [Dependency updates wait for the maintainer](2026-12-13-no-dependency-automerge.md) | Accepted |

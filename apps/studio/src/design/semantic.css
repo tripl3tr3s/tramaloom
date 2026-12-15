@@ -1,0 +1,91 @@
+/*
+ * Tier 2: semantic roles. What a color is for, defined once for both themes:
+ * light-dark(<light value>, <dark value>) picks by the element's color-scheme.
+ * Every color role here must use light-dark() (test/design-tokens.test.ts checks it, and checks
+ * WCAG contrast for the text and control pairs in both themes).
+ * Guide: docs/design/design-system.md
+ */
+
+/*
+ * The studio is dark only until every screen is on tokens; then :root becomes "light dark"
+ * (follow the system). [data-theme] forces a theme on the page or on any subtree.
+ */
+:root {
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+ * Roles are declared again on every [data-theme] element, not only on :root. The build
+ * (Lightning CSS) polyfills light-dark() with variables that resolve where the role is
+ * declared, so a themed subtree needs its own declaration to pick up its color-scheme.
+ */
+:root,
+[data-theme] {
+  /* Surfaces, from the back of the room to the front. */
+  --bg-app: light-dark(var(--cream-100), var(--ink-950));
+  --surface-1: light-dark(var(--cream-50), var(--ink-900)); /* side panels, toolbar */
+  --surface-2: light-dark(var(--white), var(--ink-850)); /* dialogs, menus, popovers */
+  --surface-3: light-dark(var(--white), var(--ink-800)); /* toasts, cards on a dialog */
+  --control: light-dark(var(--cream-200), var(--ink-800)); /* resting buttons and fields */
+  --control-hover: light-dark(var(--cream-300), var(--ink-700));
+  --scrim: light-dark(color-mix(in srgb, var(--ink-900) 35%, transparent), color-mix(in srgb, var(--ink-950) 70%, transparent));
+  --shadow-color: light-dark(color-mix(in srgb, var(--ink-700) 18%, transparent), color-mix(in srgb, black 55%, transparent));
+
+  /* The stage behind the artwork. */
+  --canvas-from: light-dark(var(--cream-200), var(--ink-800));
+  --canvas-to: light-dark(var(--cream-300), var(--ink-950));
+  --canvas-dot: light-dark(color-mix(in srgb, var(--ink-500) 14%, transparent), color-mix(in srgb, var(--ink-300) 9%, transparent));
+
+  /* Text. All four meet 4.5:1 on every surface and control except fg-disabled. */
+  --fg: light-dark(var(--ink-900), var(--cream-200));
+  --fg-muted: light-dark(var(--ink-600), var(--ink-200));
+  --fg-subtle: light-dark(var(--ink-500), var(--ink-300));
+  --fg-disabled: light-dark(var(--ink-300), var(--ink-500));
+
+  /* Lines */
+  --line: light-dark(var(--cream-300), var(--ink-800));
+  --line-strong: light-dark(var(--cream-400), var(--ink-700));
+
+  /* Accent: loom blue. Filled buttons use accent + fg-on-accent; links and marks use accent-text. */
+  --accent: light-dark(var(--loom-600), var(--loom-400));
+  --accent-hover: light-dark(var(--loom-700), var(--loom-300));
+  --fg-on-accent: light-dark(var(--white), var(--ink-950));
+  --accent-text: light-dark(var(--loom-700), var(--loom-300));
+  --accent-soft: light-dark(var(--loom-100), var(--loom-900));
+  --focus-ring: light-dark(var(--loom-600), var(--loom-400));
+  --selection: light-dark(var(--loom-200), var(--loom-800));
+
+  /* Status: text color on any surface, and a soft background behind it. */
+  --warn: light-dark(var(--saffron-700), var(--saffron-300));
+  --warn-soft: light-dark(var(--cream-200), var(--saffron-900));
+  --danger: light-dark(var(--coral-700), var(--coral-300));
+  --danger-soft: light-dark(var(--cream-200), var(--coral-900));
+  --success: light-dark(var(--mint-700), var(--mint-300));
+  --success-soft: light-dark(var(--cream-200), var(--mint-900));
+  /* The favourite star and the unsaved dot. */
+  --mark: light-dark(var(--saffron-600), var(--saffron-400));
+
+  /* Layer threads: one hue per layer, by position, cycling. Marks only, never text. */
+  --thread-1: light-dark(var(--loom-600), var(--loom-400));
+  --thread-2: light-dark(var(--coral-600), var(--coral-400));
+  --thread-3: light-dark(var(--saffron-600), var(--saffron-400));
+  --thread-4: light-dark(var(--mint-600), var(--mint-400));
+  --thread-5: light-dark(var(--violet-600), var(--violet-400));
+
+  /* Code editor syntax */
+  --syntax-keyword: light-dark(var(--loom-700), var(--loom-300));
+  --syntax-string: light-dark(var(--saffron-700), var(--saffron-300));
+  --syntax-number: light-dark(var(--mint-700), var(--mint-300));
+  --syntax-comment: light-dark(var(--ink-500), var(--ink-300));
+  --syntax-function: light-dark(var(--violet-700), var(--violet-300));
+  --syntax-type: light-dark(var(--mint-700), var(--mint-400));
+  --syntax-property: light-dark(var(--ink-700), var(--ink-100));
+  --syntax-variable: light-dark(var(--ink-900), var(--cream-200));
+  --syntax-punctuation: light-dark(var(--ink-500), var(--ink-300));
+}

@@ -16,7 +16,9 @@ All in `apps/studio/src/design/`, imported in this order by `src/styles.css`:
 | `tokens.css` | 1. Primitives | Raw scales: `--ink-*`, `--cream-*`, `--loom-*`, `--coral-*`, `--saffron-*`, `--mint-*`, `--violet-*`, radius `--r-*`, type `--fs-*`, shadows, durations and easings. Named for what they are. |
 | `semantic.css` | 2. Roles | What a color is for: surfaces, text, lines, accent, status, layer threads, syntax. Each role is `light-dark(<light>, <dark>)`. |
 | `theme.css` | Bridge | Maps roles to Tailwind (`@theme inline`), so each is a utility with every variant. |
-| `motion.css` | Motion | Animations (`animate-pop`, `animate-rise`, `animate-spin-once`, `animate-burst`) and the reduced-motion switch. |
+| `motion.css` | Motion | Animations (`animate-pop`, `animate-rise`, `animate-spin-once`, `animate-burst`), their keyframes, and the reduced-motion switch. |
+| `components.css` | Components | Component classes for the studio's repeated patterns (below). |
+| `threads.ts` | Helper | `threadColor(index)`: a layer's thread color by its position. |
 
 ## Rules
 
@@ -57,6 +59,40 @@ All in `apps/studio/src/design/`, imported in this order by `src/styles.css`:
 Shape, shadow and type have their own named utilities, so Tailwind's built-in scales keep their
 meaning: `rounded-control` (6px), `rounded-panel` (8px), `rounded-dialog` (12px), `rounded-pill`;
 `shadow-low`, `shadow-mid`, `shadow-high`; `text-2xs` (11px).
+
+## Component classes
+
+Defined in `components.css` as Tailwind `@utility` classes, built from roles only. They take
+variants (`md:btn`) and sit in the utilities layer, so a plain utility next to one adjusts it
+(`btn px-3`). Preview them all with `pnpm dev`, then open `/design.html`.
+
+| Class | Use |
+| --- | --- |
+| `btn` | Quiet button: toolbar actions. Add one weight modifier when needed: |
+| `btn btn-solid` | Filled secondary: Show code, Load |
+| `btn btn-primary` | The one main action in a place: Export, Run code |
+| `btn btn-danger` | Destructive: Delete, Remove layer |
+| `btn icon-btn` | Square, one icon. Needs an `aria-label` |
+| `chip` | Toggle pill; on with `aria-pressed="true"` or `data-on` |
+| `field` | Text inputs and selects |
+| `kbd`, `badge` | A key in a shortcut; a small count or label |
+| `panel`, `panel-header`, `section-title` | Side panels and their headings |
+| `scrim` + `dialog` | A modal: `scrim` covers the stage and centers the `dialog` card |
+| `menu` + `menu-item` | Drop-down menus; `aria-disabled="true"` on an item dims it |
+| `toast` | A short message that comes and goes |
+| `divider`, `divider-v` | Separators: across, and between toolbar groups |
+| `swatch` | A color sample; set its color inline |
+| `thread-stripe` | A layer's color mark. Set `--thread` with `threadColor(i)`; grows when its row has `aria-selected="true"` or `data-selected` |
+| `stage` | The background behind the artwork: vignette and a faint dot grid |
+
+A pattern that repeats in three places becomes a class here; a one-off stays as utilities.
+
+## Trying changes
+
+`/design.html` on the dev server shows every role, class and animation in both themes. Its side
+panel lists the primitive colors with a picker each: changes apply live, and "Copy changed"
+puts the edited lines on the clipboard, ready to paste into `tokens.css`. The page is not a
+build input, so it never ships.
 
 ## Themes
 

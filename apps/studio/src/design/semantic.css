@@ -63,11 +63,11 @@
 
   /* Status: text color on any surface, and a soft background behind it. */
   --warn: light-dark(var(--saffron-700), var(--saffron-300));
-  --warn-soft: light-dark(var(--cream-200), var(--saffron-900));
+  --warn-soft: light-dark(var(--saffron-100), var(--saffron-900));
   --danger: light-dark(var(--coral-700), var(--coral-300));
-  --danger-soft: light-dark(var(--cream-200), var(--coral-900));
+  --danger-soft: light-dark(var(--coral-100), var(--coral-900));
   --success: light-dark(var(--mint-700), var(--mint-300));
-  --success-soft: light-dark(var(--cream-200), var(--mint-900));
+  --success-soft: light-dark(var(--mint-100), var(--mint-900));
   /* The favourite star and the unsaved dot. */
   --mark: light-dark(var(--saffron-600), var(--saffron-400));
 

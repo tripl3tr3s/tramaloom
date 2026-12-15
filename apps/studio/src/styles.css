@@ -1,9 +1,10 @@
 @import "tailwindcss";
-/* The design system, in tier order: primitives, roles, the Tailwind bridge, motion. */
+/* The design system, in tier order: primitives, roles, the Tailwind bridge, motion, component classes. */
 @import "./design/tokens.css";
 @import "./design/semantic.css";
 @import "./design/theme.css";
 @import "./design/motion.css";
+@import "./design/components.css";
 
 :root {
   font-family: var(--font-ui);

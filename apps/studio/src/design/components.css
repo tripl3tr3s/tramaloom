@@ -1,0 +1,311 @@
+/*
+ * Component classes: the studio's repeated patterns, built from semantic roles only.
+ * Each is a Tailwind @utility, so it takes variants (md:btn, data-[x]:chip) and sits in the
+ * utilities layer: a plain utility next to it (btn px-3) still wins where it should.
+ * Catalogue and rules: docs/design/design-system.md#component-classes
+ * Preview: /design.html on the dev server.
+ */
+
+/* Buttons. `btn` alone is the quiet toolbar button; add one modifier for weight. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--r-sm);
+  padding: 0.25rem 0.5rem;
+  font-size: var(--fs-xs);
+  line-height: 1rem;
+  color: var(--fg-muted);
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur-fast) var(--motion-out),
+    color var(--dur-fast) var(--motion-out),
+    transform var(--dur-fast) var(--motion-spring);
+  &:hover {
+    background: var(--control-hover);
+    color: var(--fg);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+    background: transparent;
+    color: var(--fg-muted);
+  }
+  @media (pointer: coarse) {
+    padding-block: 0.375rem;
+  }
+}
+/* A filled, secondary button: Show code, Cancel, Load. */
+@utility btn-solid {
+  background: var(--control);
+  color: var(--fg);
+  &:hover {
+    background: var(--control-hover);
+  }
+}
+/* The one main action in a place: Export, Run code, Adopt. */
+@utility btn-primary {
+  background: var(--accent);
+  color: var(--fg-on-accent);
+  font-weight: 600;
+  &:hover {
+    background: var(--accent-hover);
+    color: var(--fg-on-accent);
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    background: var(--accent);
+    color: var(--fg-on-accent);
+  }
+}
+/* Destructive: Delete, Remove layer. */
+@utility btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  &:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+    box-shadow: inset 0 0 0 1px var(--danger);
+  }
+}
+/* Square, for a single icon or glyph. Give it an aria-label. */
+@utility icon-btn {
+  padding: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  @media (pointer: coarse) {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+/* A toggle pill. On when aria-pressed="true" or data-on is set. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--r-pill);
+  padding: 0.125rem 0.5rem;
+  font-size: 10px;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--control);
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--motion-out),
+    color var(--dur-fast) var(--motion-out),
+    transform var(--dur-fast) var(--motion-spring);
+  &:hover {
+    color: var(--fg);
+  }
+  &:active {
+    transform: scale(0.94);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+  &[aria-pressed="true"],
+  &[data-on] {
+    background: var(--accent);
+    color: var(--fg-on-accent);
+  }
+}
+
+/* Text inputs and selects. */
+@utility field {
+  border-radius: var(--r-sm);
+  padding: 0.125rem 0.375rem;
+  font-size: var(--fs-xs);
+  background: var(--control);
+  color: var(--fg);
+  border: 1px solid transparent;
+  outline: none;
+  transition:
+    border-color var(--dur-fast) var(--motion-out),
+    background-color var(--dur-fast) var(--motion-out);
+  &:hover {
+    border-color: var(--line-strong);
+  }
+  &:focus,
+  &:focus-visible {
+    border-color: var(--focus-ring);
+  }
+  &::placeholder {
+    color: var(--fg-subtle);
+  }
+}
+
+/* A key on the keyboard, in shortcut lists and menu hints. */
+@utility kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  background: var(--surface-3);
+  color: var(--fg-muted);
+  font-family: var(--font-code);
+  font-size: 10px;
+  line-height: 1.1rem;
+}
+
+/* A small label: counts, "new", rarity. */
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-pill);
+  padding: 0 0.4rem;
+  font-size: var(--fs-2xs);
+  line-height: 1.1rem;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Side panels and their parts. */
+@utility panel {
+  background: var(--surface-1);
+  color: var(--fg);
+}
+@utility panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+@utility section-title {
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-subtle);
+}
+
+/* Modal dialogs: `scrim` covers the stage and centers its child, `dialog` is the card. */
+@utility scrim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--scrim);
+  backdrop-filter: blur(2px);
+  animation: fade-in var(--dur-base) var(--motion-out) both;
+}
+@utility dialog {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--fg);
+  padding: 1rem;
+  box-shadow: var(--shadow-3);
+  outline: none;
+  animation: pop-in var(--dur-base) var(--motion-spring) both;
+}
+
+/* Drop-down menus. */
+@utility menu {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  padding: 0.25rem;
+  box-shadow: var(--shadow-2);
+  transform-origin: top;
+  animation: pop-in var(--dur-fast) var(--motion-spring) both;
+}
+@utility menu-item {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: var(--r-sm);
+  padding: 0.375rem 0.5rem;
+  text-align: left;
+  font-size: var(--fs-xs);
+  color: var(--fg);
+  outline: none;
+  cursor: pointer;
+  &:hover,
+  &:focus-visible {
+    background: var(--control-hover);
+  }
+  &:focus-visible {
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  &[aria-disabled="true"] {
+    color: var(--fg-subtle);
+    cursor: default;
+    background: transparent;
+  }
+}
+
+/* A short message that comes and goes. */
+@utility toast {
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-3);
+  color: var(--fg);
+  padding: 0.25rem 0.75rem;
+  font-size: var(--fs-xs);
+  box-shadow: var(--shadow-2);
+  animation: rise-in var(--dur-base) var(--motion-out) both;
+}
+
+/* Separators: `divider` across, `divider-v` between toolbar groups. */
+@utility divider {
+  height: 1px;
+  background: var(--line);
+}
+@utility divider-v {
+  width: 1px;
+  height: 1rem;
+  margin-inline: 0.25rem;
+  background: var(--line-strong);
+}
+
+/* A color sample (palettes, swatch pickers). Set its color with an inline background. */
+@utility swatch {
+  border-radius: var(--r-xs);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent);
+}
+
+/*
+ * A layer's thread color. Set --thread on it or an ancestor (threadColor() in threads.ts);
+ * it grows to full height when its row is selected (aria-selected or data-selected).
+ */
+@utility thread-stripe {
+  width: 3px;
+  align-self: stretch;
+  border-radius: var(--r-pill);
+  background: var(--thread, var(--line-strong));
+  transform: scaleY(0.55);
+  transition: transform var(--dur-base) var(--motion-spring);
+  [aria-selected="true"] > &,
+  [data-selected] > & {
+    transform: scaleY(1);
+  }
+}
+
+/* The stage behind the artwork: a soft vignette and a faint loom dot grid. */
+@utility stage {
+  background:
+    radial-gradient(circle, var(--canvas-dot) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    radial-gradient(circle at center, var(--canvas-from) 0, var(--canvas-to) 70%);
+}

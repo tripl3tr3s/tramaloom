@@ -12,28 +12,34 @@
   --animate-spin-once: spin-once var(--dur-slow) var(--motion-out);
   /* A one-shot burst, e.g. starring a seed. */
   --animate-burst: burst var(--dur-slow) var(--motion-spring);
+}
 
-  @keyframes pop-in {
-    from {
-      opacity: 0;
-      transform: translateY(4px) scale(0.96);
-    }
+/* Plain keyframes, so component classes can use them by name (components.css). */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
   }
-  @keyframes rise-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  @keyframes spin-once {
-    to {
-      transform: rotate(360deg);
-    }
+}
+@keyframes spin-once {
+  to {
+    transform: rotate(360deg);
   }
-  @keyframes burst {
-    40% {
-      transform: scale(1.35);
-    }
+}
+@keyframes burst {
+  40% {
+    transform: scale(1.35);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 

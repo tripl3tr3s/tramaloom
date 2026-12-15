@@ -1,0 +1,46 @@
+/*
+ * Motion: small, quick, and never in the way. Every animation and transition reads a --dur-*
+ * token, so reduced motion turns all of them off in one place.
+ * Guide: docs/design/design-system.md#motion
+ */
+@theme {
+  /* Dialogs, menus and popovers arrive with a small spring. */
+  --animate-pop: pop-in var(--dur-base) var(--motion-spring) both;
+  /* Toasts and banners rise into place. */
+  --animate-rise: rise-in var(--dur-base) var(--motion-out) both;
+  /* A one-shot turn, e.g. the reroll icon. */
+  --animate-spin-once: spin-once var(--dur-slow) var(--motion-out);
+  /* A one-shot burst, e.g. starring a seed. */
+  --animate-burst: burst var(--dur-slow) var(--motion-spring);
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.96);
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes spin-once {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes burst {
+    40% {
+      transform: scale(1.35);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

@@ -1,0 +1,98 @@
+/*
+ * Tier 1: primitives. Raw scales, named for what they are, not what they do.
+ * Components never use these directly: they go through a semantic role (semantic.css).
+ * Palette roots come from the app icon: ink #0d1b2a, cream #f4efe1, loom blue #2f7fd8.
+ * Guide: docs/design/design-system.md
+ */
+:root {
+  /* Ink: navy-tinted neutrals. Dark surfaces, light-theme text. */
+  --ink-50: #f0f3f7;
+  --ink-100: #e1e6ec;
+  --ink-200: #c3cdd9;
+  --ink-300: #97a6ba;
+  --ink-400: #6b7f99;
+  --ink-500: #445a76;
+  --ink-600: #2a405b;
+  --ink-700: #1d3047;
+  --ink-800: #142334;
+  --ink-850: #0f1b2b;
+  --ink-900: #0b1522;
+  --ink-950: #070d16;
+
+  /* Cream: warm paper. Light surfaces, dark-theme text. */
+  --cream-50: #fdfbf5;
+  --cream-100: #f9f5ea;
+  --cream-200: #f4efe1;
+  --cream-300: #e9e1cc;
+  --cream-400: #d6cbb0;
+  --white: #ffffff;
+
+  /* Threads: the five accent hues. Loom blue is the brand accent. */
+  --loom-100: #dbe9fb;
+  --loom-200: #b6d3f6;
+  --loom-300: #8cbcf2;
+  --loom-400: #5a9de8;
+  --loom-500: #2f7fd8;
+  --loom-600: #2468b6;
+  --loom-700: #1d528f;
+  --loom-800: #163f6d;
+  --loom-900: #102c4d;
+
+  --coral-300: #ffa58f;
+  --coral-400: #ff7f66;
+  --coral-500: #ef5f45;
+  --coral-600: #c94430;
+  --coral-700: #9e3322;
+  --coral-900: #3d1610;
+
+  --saffron-300: #ffd57a;
+  --saffron-400: #f9bd3f;
+  --saffron-500: #e6a213;
+  --saffron-600: #b77d07;
+  --saffron-700: #8a5e05;
+  --saffron-900: #33240a;
+
+  --mint-300: #8be3bd;
+  --mint-400: #4fcf9b;
+  --mint-500: #22b27c;
+  --mint-600: #178a60;
+  --mint-700: #116a4a;
+  --mint-900: #0b2a20;
+
+  --violet-300: #c3b1ff;
+  --violet-400: #a48bff;
+  --violet-500: #8566f0;
+  --violet-600: #6a4ccc;
+  --violet-700: #523aa0;
+
+  /* Shape */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  /* Type: system fonts only (no web fonts, see the design-tokens decision record). */
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, monospace;
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+
+  /* Elevation: the shadow color is a semantic role, so light and dark differ. */
+  --shadow-1: 0 1px 2px var(--shadow-color);
+  --shadow-2: 0 4px 12px -2px var(--shadow-color);
+  --shadow-3: 0 16px 40px -8px var(--shadow-color);
+
+  /* Motion. motion.css sets every duration to 0 under prefers-reduced-motion. */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --motion-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* A spring with one small overshoot, for things that pop in. */
+  --motion-spring: linear(0, 0.36 9%, 0.74 19%, 0.96 29%, 1.06 39%, 1.07 46%, 1.03 60%, 1 74%, 1);
+}

@@ -7,7 +7,7 @@ import { download, slug } from "../../render/export.ts";
 import { entryFromBytes, zip } from "../../render/zip.ts";
 import { useLang } from "../../i18n/i18n.tsx";
 
-const field = "rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-100 outline-none focus:ring-1 focus:ring-sky-500";
+const field = "field";
 /** Pen-down speed for the time estimate; typical for an AxiDraw-class plotter at default settings. */
 const MM_PER_SECOND = 25;
 /** Pen down, pen up: what a dot costs, and what dominates the time of a stipple. */
@@ -86,18 +86,19 @@ export function PlotterTab({ doc: piece, hash, notify }: { readonly doc: ArtDocu
   };
 
   return (
-    <div className="grid gap-4 text-xs text-zinc-300 md:grid-cols-[minmax(0,1fr)_16rem]">
-      <div className="grid place-items-center rounded-lg bg-zinc-900 p-4">
+    <div className="grid gap-4 text-xs text-fg-muted md:grid-cols-[minmax(0,1fr)_16rem]">
+      <div className="grid place-items-center rounded-dialog bg-surface-1 p-4">
         {loading ? (
-          <p className="text-zinc-400">{t("plot.drawingScripts")}</p>
+          <p className="text-fg-muted">{t("plot.drawingScripts")}</p>
         ) : out instanceof Error ? (
-          <p className="text-red-400">{t("plot.failed", { error: out.message })}</p>
+          <p className="text-danger">{t("plot.failed", { error: out.message })}</p>
         ) : preview ? (
-          <img src={preview} alt={t("plot.previewAlt", { paper: paperLabel(opts.paper) })} className="max-h-[60vh] w-auto bg-white shadow-lg" />
+          // White on purpose: the preview stands for the paper, not for studio chrome.
+          <img src={preview} alt={t("plot.previewAlt", { paper: paperLabel(opts.paper) })} className="max-h-[60vh] w-auto bg-white shadow-mid" />
         ) : null}
       </div>
       <div className="space-y-3">
-        <p className="leading-relaxed text-zinc-400">
+        <p className="leading-relaxed text-fg-muted">
           {t("plot.intro")}
         </p>
         <label className="flex items-center justify-between gap-2">
@@ -127,15 +128,15 @@ export function PlotterTab({ doc: piece, hash, notify }: { readonly doc: ArtDocu
           <input type="number" className={`${field} w-20`} min={0.05} max={3} step={0.05} value={opts.penMm} onChange={(e) => e.target.value !== "" && set("penMm", Number(e.target.value))} />
         </label>
         <label className="flex items-center gap-2">
-          <input type="checkbox" className="accent-sky-500" checked={opts.includeTexture} onChange={(e) => set("includeTexture", e.target.checked)} />
+          <input type="checkbox" className="accent-accent" checked={opts.includeTexture} onChange={(e) => set("includeTexture", e.target.checked)} />
           {t("plot.grain")}
         </label>
 
         {!(out instanceof Error) && (
           <>
-            <table className="w-full text-[11px]">
+            <table className="w-full text-2xs">
               <caption className="sr-only">{t("plot.pens")}</caption>
-              <thead className="text-zinc-500">
+              <thead className="text-fg-subtle">
                 <tr>
                   <th className="text-left font-normal">{t("plot.pen")}</th>
                   <th className="text-right font-normal">{t("plot.paths")}</th>
@@ -146,8 +147,8 @@ export function PlotterTab({ doc: piece, hash, notify }: { readonly doc: ArtDocu
                 {out.layers.map((l, i) => (
                   <tr key={l.color}>
                     <td className="flex items-center gap-1.5 py-0.5">
-                      <span className="size-3 rounded-sm ring-1 ring-zinc-700" style={{ background: l.color }} aria-hidden="true" />
-                      {i + 1} <span className="font-mono text-zinc-500">{l.color}</span>
+                      <span className="size-3 rounded-sm ring-1 ring-line-strong" style={{ background: l.color }} aria-hidden="true" />
+                      {i + 1} <span className="font-mono text-fg-subtle">{l.color}</span>
                     </td>
                     <td className="text-right font-mono">{l.paths}</td>
                     <td className="text-right font-mono" title={l.lifts > l.paths ? t("plot.taps", { n: l.lifts }) : undefined}>
@@ -157,7 +158,7 @@ export function PlotterTab({ doc: piece, hash, notify }: { readonly doc: ArtDocu
                 ))}
               </tbody>
             </table>
-            <p className="text-zinc-500">
+            <p className="text-fg-subtle">
               {[
                 out.layers.length === 1 ? t("plot.onePen") : t("plot.manyPens", { n: out.layers.length }),
                 total >= 1 ? t("plot.ofDrawing", { d: metres(total) }) : "",
@@ -171,10 +172,10 @@ export function PlotterTab({ doc: piece, hash, notify }: { readonly doc: ArtDocu
                 .join(", ")}
             </p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className="rounded bg-sky-700 px-2.5 py-1 text-white hover:bg-sky-600 disabled:opacity-40" disabled={!out.layers.length} onClick={saveOne}>
+              <button type="button" className="rounded-control bg-accent px-2.5 py-1 text-on-accent hover:bg-accent-hover disabled:opacity-40" disabled={!out.layers.length} onClick={saveOne}>
                 {t("plot.download")}
               </button>
-              <button type="button" className="rounded bg-zinc-800 px-2.5 py-1 hover:bg-zinc-700 disabled:opacity-40" disabled={out.layers.length < 2} onClick={savePens} title={t("plot.perPenHint")}>
+              <button type="button" className="btn btn-solid" disabled={out.layers.length < 2} onClick={savePens} title={t("plot.perPenHint")}>
                 {t("plot.perPen")}
               </button>
             </div>

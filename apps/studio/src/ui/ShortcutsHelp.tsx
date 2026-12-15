@@ -23,51 +23,51 @@ export function ShortcutsHelp({ onClose }: Props) {
     }
   });
   return (
-    <div className="absolute inset-0 z-30 grid place-items-center overflow-auto bg-black/60 p-4" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="absolute inset-0 z-30 grid place-items-center overflow-auto bg-scrim p-4" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={ref}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="shortcuts-title"
-        className="w-full max-w-2xl rounded-lg border border-zinc-700 bg-zinc-900 p-4 shadow-2xl shadow-black/60 outline-none"
+        className="w-full max-w-2xl animate-pop rounded-dialog border border-line-strong bg-surface-2 p-4 shadow-high outline-none"
       >
         <div className="mb-3 flex items-center justify-between">
-          <h2 id="shortcuts-title" className="text-sm font-semibold text-white">
+          <h2 id="shortcuts-title" className="text-sm font-semibold text-fg">
             {t("toolbar.shortcuts")}
           </h2>
           <LangSwitch className="ml-auto mr-2" />
-          <button type="button" className="rounded px-2 py-0.5 text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100" onClick={onClose}>
+          <button type="button" className="btn" onClick={onClose}>
             {t("common.close")}
           </button>
         </div>
         <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {SHORTCUT_GROUPS.map((g) => (
             <section key={g.title}>
-              <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">{t(g.title)}</h3>
+              <h3 className="mb-1.5 text-2xs font-semibold uppercase tracking-wider text-fg-subtle">{t(g.title)}</h3>
               <dl className="flex flex-col gap-1">
                 {g.items.map((item) => (
                   <div key={item.does} className="flex items-baseline justify-between gap-3 text-xs">
                     <dt className="flex shrink-0 flex-wrap items-center gap-1">
                       {item.combos.map((combo, i) => (
                         <span key={combo.join("+")} className="flex items-center gap-0.5">
-                          {i > 0 && <span className="px-0.5 text-zinc-600">/</span>}
+                          {i > 0 && <span className="px-0.5 text-fg-disabled">/</span>}
                           {combo.map((k) => (
-                            <kbd key={k} className="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-px font-sans text-[11px] text-zinc-200">
+                            <kbd key={k} className="rounded-control border border-line-strong bg-control px-1.5 py-px font-sans text-2xs text-fg">
                               {keyName(k, t("sc.space"))}
                             </kbd>
                           ))}
                         </span>
                       ))}
                     </dt>
-                    <dd className="text-right text-zinc-400">{t(item.does)}</dd>
+                    <dd className="text-right text-fg-muted">{t(item.does)}</dd>
                   </div>
                 ))}
               </dl>
             </section>
           ))}
         </div>
-        <Credit className="mt-4 border-t border-zinc-800 pt-3" />
+        <Credit className="mt-4 border-t border-line pt-3" />
       </div>
     </div>
   );

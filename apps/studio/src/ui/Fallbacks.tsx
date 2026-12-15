@@ -6,8 +6,8 @@ import type { MessageKey } from "../i18n/messages.ts";
 
 const page = "grid min-h-dvh place-items-center bg-app p-6 text-fg";
 const card = "w-full max-w-md space-y-3 rounded-dialog border border-line bg-surface-1 p-5 text-sm leading-relaxed";
-const btn = "rounded-control bg-control px-3 py-1 text-xs text-fg hover:bg-control-hover";
-const primary = "rounded-control bg-accent px-3 py-1 text-xs text-on-accent hover:bg-accent-hover";
+const btn = "btn btn-solid px-3";
+const primary = "btn btn-primary px-3";
 
 /** Features the studio cannot run without: render workers and compressed share links. */
 export function missingFeatures(): readonly string[] {

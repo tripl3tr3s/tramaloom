@@ -9,7 +9,7 @@ import { download } from "../../render/export.ts";
 import { unapprovedCode, useTrustVersion } from "../../sandbox/trust.ts";
 import { useLang } from "../../i18n/i18n.tsx";
 
-const field = "rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-100 outline-none focus:ring-1 focus:ring-sky-500";
+const field = "field";
 const LICENCES = ["All rights reserved", "CC BY-NC 4.0", "CC BY 4.0", "CC0 1.0", "NFT licence 2.0"] as const;
 
 const kb = (n: number) => `${(n / 1024).toFixed(1)} KB`;
@@ -70,7 +70,7 @@ export function MintTab({ doc, hash, notify }: { readonly doc: ArtDocument; read
   };
 
   return (
-    <div className="space-y-3 text-xs text-zinc-300">
+    <div className="space-y-3 text-xs text-fg-muted">
       <div className="grid max-w-xl grid-cols-[8rem_1fr] items-center gap-2">
         <label htmlFor="mint-title">{t("mint.title")}</label>
         <input id="mint-title" className={field} value={title} maxLength={100} onChange={(e) => setTitle(e.target.value)} />
@@ -85,24 +85,24 @@ export function MintTab({ doc, hash, notify }: { readonly doc: ArtDocument; read
         </datalist>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="rounded bg-sky-700 px-2 py-0.5 text-white hover:bg-sky-600 disabled:opacity-40" onClick={save} disabled={typeof html !== "string"}>
+        <button type="button" className="btn btn-primary" onClick={save} disabled={typeof html !== "string"}>
           {t("mint.export")}
         </button>
-        <button type="button" className="rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700 disabled:opacity-40" onClick={open} disabled={typeof html !== "string"}>
+        <button type="button" className="btn btn-solid" onClick={open} disabled={typeof html !== "string"}>
           {t("mint.preview")}
         </button>
-        <span className="text-zinc-500">{typeof html === "string" ? t("mint.size", { size: kb(bytes) }) : t("mint.cannot", { error: html.message })}</span>
+        <span className="text-fg-subtle">{typeof html === "string" ? t("mint.size", { size: kb(bytes) }) : t("mint.cannot", { error: html.message })}</span>
       </div>
-      <div className="max-w-2xl space-y-1.5 text-[11px] text-zinc-400">
+      <div className="max-w-2xl space-y-1.5 text-2xs text-fg-muted">
         <p>
           {t("mint.about", { w: capture.width, h: capture.height })}
         </p>
         <p>
-          {t("mint.reads")} <code className="text-zinc-300">?hash=</code> {t("mint.readsHex")} <code className="text-zinc-300">?width=</code>/
-          <code className="text-zinc-300">?height=</code>{t("mint.sets")} <code className="text-zinc-300">window.$features</code> {t("mint.fires")}{" "}
-          <code className="text-zinc-300">genart:done</code> {t("mint.complete")}
+          {t("mint.reads")} <code className="text-fg-muted">?hash=</code> {t("mint.readsHex")} <code className="text-fg-muted">?width=</code>/
+          <code className="text-fg-muted">?height=</code>{t("mint.sets")} <code className="text-fg-muted">window.$features</code> {t("mint.fires")}{" "}
+          <code className="text-fg-muted">genart:done</code> {t("mint.complete")}
         </p>
-        <p className="text-amber-200/80">
+        <p className="text-warn">
           {t("mint.warn")}
         </p>
       </div>

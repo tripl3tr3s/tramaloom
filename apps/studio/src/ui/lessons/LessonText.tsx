@@ -6,7 +6,7 @@ export function LessonText({ text }: { readonly text: string }) {
         <p key={i} className="mt-2 first:mt-0">
           {para.split(/`([^`]+)`/).map((part, j) =>
             j % 2 === 1 ? (
-              <code key={j} className="rounded bg-zinc-800 px-1 py-px font-mono text-[11px] text-zinc-100">
+              <code key={j} className="rounded-control bg-control px-1 py-px font-mono text-2xs text-fg">
                 {part}
               </code>
             ) : (

@@ -15,7 +15,7 @@ const FLAG_TEXT: Record<CensusFlag, MessageKey> = {
   "too-rare": "census.tooRare",
 };
 
-const field = "rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-100 outline-none focus:ring-1 focus:ring-sky-500";
+const field = "field";
 
 export function CensusTab({ doc }: { readonly doc: ArtDocument }) {
   const { t } = useLang();
@@ -46,11 +46,11 @@ export function CensusTab({ doc }: { readonly doc: ArtDocument }) {
   };
 
   const traits = doc.traits ?? [];
-  if (traits.length === 0) return <p className="text-xs text-zinc-500">{t("census.noTraits")}</p>;
+  if (traits.length === 0) return <p className="text-xs text-fg-subtle">{t("census.noTraits")}</p>;
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
         <label className="flex items-center gap-1">
           {t("batch.seeds")}
           <select className={field} value={count} onChange={(e) => setCount(Number(e.target.value))} aria-label={t("census.sample")}>
@@ -73,33 +73,33 @@ export function CensusTab({ doc }: { readonly doc: ArtDocument }) {
             aria-label={t("census.edition")}
           />
         </label>
-        <button type="button" className="rounded bg-sky-700 px-2 py-0.5 text-white hover:bg-sky-600" onClick={start}>
+        <button type="button" className="btn btn-primary" onClick={start}>
           {running ? t("census.restart") : t("census.run")}
         </button>
         {running && (
-          <button type="button" className="rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700" onClick={() => run.current?.cancel()}>
+          <button type="button" className="btn btn-solid" onClick={() => run.current?.cancel()}>
             {t("common.cancel")}
           </button>
         )}
-        <span className="text-zinc-500" aria-live="polite">
+        <span className="text-fg-subtle" aria-live="polite">
           {running ? t("census.counting") : error ?? (result ? t("census.done", { n: result.data.total.toLocaleString(), s: (result.ms / 1000).toFixed(1) }) : "")}
         </span>
       </div>
 
       {result && (
         <>
-          <div className="flex flex-wrap items-center gap-4 text-[11px] text-zinc-400">
+          <div className="flex flex-wrap items-center gap-4 text-2xs text-fg-muted">
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-4 rounded-sm bg-sky-500" /> {t("census.measured")}
+              <span className="inline-block h-2.5 w-4 rounded-sm bg-accent" /> {t("census.measured")}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-0.5 rounded bg-zinc-100" /> {t("census.target")}
+              <span className="inline-block h-3 w-0.5 rounded-control bg-fg" /> {t("census.target")}
             </span>
             <span>
               {t("census.duplicates", { n: result.data.duplicateTuples.toLocaleString(), total: result.data.total.toLocaleString() })}
               {result.data.duplicateTuples > 0 && edition > 0 ? t("census.duplicatesFine") : ""}
             </span>
-            <span className="font-mono text-zinc-600" title={t("census.root")}>
+            <span className="font-mono text-fg-disabled" title={t("census.root")}>
               {result.root.slice(0, 12)}
             </span>
           </div>
@@ -108,9 +108,9 @@ export function CensusTab({ doc }: { readonly doc: ArtDocument }) {
             const labels = [...new Set([...Object.keys(trait.expected?.shares ?? {}), ...Object.keys(trait.counts)])];
             return (
               <section key={trait.name}>
-                <h3 className="mb-1 text-xs font-semibold text-zinc-200">
+                <h3 className="mb-1 text-xs font-semibold text-fg">
                   {trait.name}
-                  {trait.expected && !trait.expected.exact && <span className="ml-2 font-normal text-zinc-500">{t("census.approx")}</span>}
+                  {trait.expected && !trait.expected.exact && <span className="ml-2 font-normal text-fg-subtle">{t("census.approx")}</span>}
                 </h3>
                 <div className="space-y-1">
                   {labels.map((k) => {
@@ -120,14 +120,14 @@ export function CensusTab({ doc }: { readonly doc: ArtDocument }) {
                     const tipVars = { value: k, n: (trait.counts[k] ?? 0).toLocaleString(), pct: pct(measured) };
                     const tip = target !== undefined ? t("census.tipTarget", { ...tipVars, target: pct(target) }) : t("census.tip", tipVars);
                     return (
-                      <div key={k} className="flex items-center gap-2 text-[11px]" title={tip}>
-                        <span className="w-24 truncate text-zinc-300">{k}</span>
+                      <div key={k} className="flex items-center gap-2 text-2xs" title={tip}>
+                        <span className="w-24 truncate text-fg-muted">{k}</span>
                         <ShareBar share={measured} {...(target !== undefined ? { target } : {})} />
-                        <span className="w-32 text-right tabular-nums text-zinc-400">
+                        <span className="w-32 text-right tabular-nums text-fg-muted">
                           {pct(measured)}
-                          {target !== undefined && <span className="text-zinc-600"> / {pct(target)}</span>}
+                          {target !== undefined && <span className="text-fg-disabled"> / {pct(target)}</span>}
                         </span>
-                        <span className="w-48 text-amber-300">{f.map((x) => t(FLAG_TEXT[x])).join(", ")}</span>
+                        <span className="w-48 text-warn">{f.map((x) => t(FLAG_TEXT[x])).join(", ")}</span>
                       </div>
                     );
                   })}

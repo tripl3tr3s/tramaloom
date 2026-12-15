@@ -38,9 +38,9 @@ export function TilePreview({ source, version, box, seamHint }: Props) {
   }, [source, version, box]);
 
   return (
-    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-zinc-950">
-      <canvas ref={ref} role="img" aria-label={t("tile.alt")} className="shadow-2xl shadow-black/60" />
-      {seamHint && <p className="rounded bg-zinc-900/90 px-2 py-1 text-[11px] text-zinc-400">{seamHint}</p>}
+    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-app">
+      <canvas ref={ref} role="img" aria-label={t("tile.alt")} className="shadow-high" />
+      {seamHint && <p className="rounded-control bg-surface-2/90 px-2 py-1 text-2xs text-fg-muted">{seamHint}</p>}
     </div>
   );
 }

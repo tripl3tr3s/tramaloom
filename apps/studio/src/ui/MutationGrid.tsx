@@ -135,13 +135,13 @@ export function MutationGrid({ doc, hash, selectedId, onAdopt, onClose }: Props)
     <div
       ref={dialogRef}
       tabIndex={-1}
-      className="absolute inset-0 z-30 flex flex-col items-center gap-3 overflow-auto bg-zinc-950 p-4 outline-none"
+      className="absolute inset-0 z-30 flex flex-col items-center gap-3 overflow-auto bg-app p-4 outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={t("mutation.title")}
     >
-      <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-300">
-        <div role="group" aria-label={t("mutation.mode")} className="flex rounded bg-zinc-900 p-0.5">
+      <div className="flex flex-wrap items-center gap-3 text-xs text-fg-muted">
+        <div role="group" aria-label={t("mutation.mode")} className="flex rounded-control bg-surface-1 p-0.5">
           {(["mutate", "breed"] as const).map((m) => (
             <button
               key={m}
@@ -151,7 +151,7 @@ export function MutationGrid({ doc, hash, selectedId, onAdopt, onClose }: Props)
                 setMode(m);
                 blur(e);
               }}
-              className={`rounded px-2 py-0.5 capitalize ${mode === m ? "bg-zinc-200 font-semibold text-zinc-900" : "text-zinc-400 hover:text-zinc-100"}`}
+              className={`rounded-control px-2 py-0.5 capitalize ${mode === m ? "bg-accent font-semibold text-on-accent" : "text-fg-muted hover:text-fg"}`}
             >
               {t(m === "mutate" ? "mutation.mutate" : "mutation.breed")}
             </button>
@@ -160,7 +160,7 @@ export function MutationGrid({ doc, hash, selectedId, onAdopt, onClose }: Props)
         {mode === "breed" && (
           <>
             <select
-              className="max-w-44 rounded bg-zinc-800 px-1 py-0.5"
+              className="max-w-44 rounded-control bg-control px-1 py-0.5"
               value={partner?.key ?? ""}
               onChange={(e) => {
                 setPartnerKey(e.target.value);
@@ -207,7 +207,7 @@ export function MutationGrid({ doc, hash, selectedId, onAdopt, onClose }: Props)
           <span className="w-8 tabular-nums">{amount.toFixed(2)}</span>
         </label>
         <select
-          className={`rounded bg-zinc-800 px-1 py-0.5 ${mode === "breed" ? "hidden" : ""}`}
+          className={`rounded-control bg-control px-1 py-0.5 ${mode === "breed" ? "hidden" : ""}`}
           value={scope}
           onChange={(e) => {
             setScope(e.target.value === "layer" ? "layer" : "all");
@@ -231,13 +231,13 @@ export function MutationGrid({ doc, hash, selectedId, onAdopt, onClose }: Props)
           />
           {t("mutation.reseed")}
         </label>
-        <button type="button" className="rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700" onClick={() => setSeed(randomHash())}>
+        <button type="button" className="btn btn-solid" onClick={() => setSeed(randomHash())}>
           {t("mutation.shuffle")}
         </button>
-        <button type="button" className="rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700" onClick={onClose}>
+        <button type="button" className="btn btn-solid" onClick={onClose}>
           {t("common.doneEsc")}
         </button>
-        <span className="min-w-16 text-zinc-500" aria-live="polite">
+        <span className="min-w-16 text-fg-subtle" aria-live="polite">
           {error ?? (busy ? t("mutation.rendering") : "")}
         </span>
       </div>
@@ -257,21 +257,21 @@ export function MutationGrid({ doc, hash, selectedId, onAdopt, onClose }: Props)
               onClick={() => pick(i)}
               title={title}
               aria-disabled={!fresh}
-              className={`group relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-zinc-900 ring-1 transition hover:ring-2 hover:ring-sky-500 ${
-                i === CENTER ? "ring-2 ring-zinc-400" : "ring-zinc-800"
+              className={`group relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-dialog bg-surface-1 ring-1 transition hover:ring-2 hover:ring-focus ${
+                i === CENTER ? "ring-2 ring-fg-subtle" : "ring-line"
               } ${fresh ? "" : "opacity-40"}`}
             >
               {urls[i] ? (
                 <img src={urls[i] ?? undefined} alt={title} className="max-h-full max-w-full object-contain" />
               ) : (
-                <span className="text-xs text-zinc-600">...</span>
+                <span className="text-xs text-fg-disabled">...</span>
               )}
-              <span className="absolute left-1.5 top-1 rounded bg-black/60 px-1 font-mono text-[10px] text-zinc-300">{i + 1}</span>
+              <span className="absolute left-1.5 top-1 rounded-control bg-scrim px-1 font-mono text-[10px] text-fg-muted">{i + 1}</span>
             </button>
           );
         })}
       </div>
-      <p className="text-[11px] text-zinc-500">
+      <p className="text-2xs text-fg-subtle">
         {mode === "breed"
           ? t("mutation.breedHelp", { partner: partner?.name ?? t("mutation.thePartner") })
           : t("mutation.help")}

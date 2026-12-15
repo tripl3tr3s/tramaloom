@@ -18,7 +18,7 @@ interface Props {
   readonly onClose: () => void;
 }
 
-const card = "flex w-full flex-col items-start gap-0.5 rounded-md border border-zinc-800 p-3 text-left hover:border-sky-600 hover:bg-zinc-800/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500 disabled:opacity-40";
+const card = "flex w-full flex-col items-start gap-0.5 rounded-panel border border-line p-3 text-left hover:border-accent hover:bg-control focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus disabled:opacity-40";
 
 /** Where a new script layer starts: an example, a blank layer, a built-in layer's code, or the lessons. */
 export function ScriptStart({ onCreate, onLearn, onClose }: Props) {
@@ -55,7 +55,7 @@ export function ScriptStart({ onCreate, onLearn, onClose }: Props) {
   };
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/60 p-4 max-md:fixed max-md:p-0" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="absolute inset-0 z-30 flex items-center justify-center bg-scrim p-4 max-md:fixed max-md:p-0" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={ref}
         tabIndex={-1}
@@ -63,40 +63,40 @@ export function ScriptStart({ onCreate, onLearn, onClose }: Props) {
         aria-modal="true"
         aria-labelledby="script-start-title"
         lang={lang}
-        className="flex max-h-full w-full max-w-xl flex-col rounded-lg border border-zinc-700 bg-zinc-900 text-xs text-zinc-300 shadow-2xl shadow-black/60 outline-none max-md:h-full max-md:rounded-none max-md:border-0"
+        className="flex max-h-full w-full max-w-xl flex-col animate-pop rounded-dialog border border-line-strong bg-surface-2 text-xs text-fg-muted shadow-high outline-none max-md:h-full max-md:rounded-none max-md:border-0"
       >
         <div className="flex items-center gap-2 px-4 pt-4">
-          <h2 id="script-start-title" className="flex-1 text-sm font-semibold text-white">
+          <h2 id="script-start-title" className="flex-1 text-sm font-semibold text-fg">
             {view === "choices" ? t("start.title") : t("start.builtinTitle")}
           </h2>
           {view === "builtins" && (
-            <button type="button" className="rounded px-2 py-0.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100" onClick={() => setView("choices")}>
+            <button type="button" className="btn" onClick={() => setView("choices")}>
               {t("lessons.back")}
             </button>
           )}
-          <button type="button" className="rounded px-2 py-0.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100" onClick={onClose}>
+          <button type="button" className="btn" onClick={onClose}>
             {t("common.close")}
           </button>
         </div>
-        <p className="px-4 pt-1 leading-relaxed text-zinc-400">{view === "choices" ? t("start.intro") : t("start.builtinIntro")}</p>
+        <p className="px-4 pt-1 leading-relaxed text-fg-muted">{view === "choices" ? t("start.intro") : t("start.builtinIntro")}</p>
         <div className="panel-scroll min-h-0 flex-1 overflow-y-auto p-4">
           {view === "choices" ? (
             <div className="grid gap-2 sm:grid-cols-2">
               <button type="button" className={card} onClick={onLearn}>
-                <span className="font-semibold text-zinc-100">{t("start.learn")}</span>
-                <span className="leading-snug text-zinc-400">{t("start.learnDesc")}</span>
+                <span className="font-semibold text-fg">{t("start.learn")}</span>
+                <span className="leading-snug text-fg-muted">{t("start.learnDesc")}</span>
               </button>
               <button type="button" className={card} onClick={() => setView("builtins")}>
-                <span className="font-semibold text-zinc-100">{t("start.builtin")}</span>
-                <span className="leading-snug text-zinc-400">{t("start.builtinDesc")}</span>
+                <span className="font-semibold text-fg">{t("start.builtin")}</span>
+                <span className="leading-snug text-fg-muted">{t("start.builtinDesc")}</span>
               </button>
               <button type="button" className={card} onClick={() => onCreate(starterScript(lang))}>
-                <span className="font-semibold text-zinc-100">{t("start.rings")}</span>
-                <span className="leading-snug text-zinc-400">{t("start.ringsDesc")}</span>
+                <span className="font-semibold text-fg">{t("start.rings")}</span>
+                <span className="leading-snug text-fg-muted">{t("start.ringsDesc")}</span>
               </button>
               <button type="button" className={card} onClick={() => onCreate(blankScript(lang))}>
-                <span className="font-semibold text-zinc-100">{t("start.blank")}</span>
-                <span className="leading-snug text-zinc-400">{t("start.blankDesc")}</span>
+                <span className="font-semibold text-fg">{t("start.blank")}</span>
+                <span className="leading-snug text-fg-muted">{t("start.blankDesc")}</span>
               </button>
             </div>
           ) : (
@@ -107,15 +107,15 @@ export function ScriptStart({ onCreate, onLearn, onClose }: Props) {
                 return (
                   <li key={id}>
                     <button type="button" className={card} disabled={busy !== null} onClick={() => void fromBuiltIn(id)}>
-                      <span className="font-semibold text-zinc-100">{ct.moduleLabel(id, def.label)}</span>
-                      <span className="leading-snug text-zinc-400">{ct.moduleDescription(id, def.description)}</span>
+                      <span className="font-semibold text-fg">{ct.moduleLabel(id, def.label)}</span>
+                      <span className="leading-snug text-fg-muted">{ct.moduleDescription(id, def.description)}</span>
                     </button>
                   </li>
                 );
               })}
             </ul>
           )}
-          {error && <p className="mt-3 text-red-300">{error}</p>}
+          {error && <p className="mt-3 text-danger">{error}</p>}
         </div>
       </div>
     </div>

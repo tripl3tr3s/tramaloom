@@ -9,7 +9,7 @@ import { randomHash } from "../../state/store.ts";
 import { useLang } from "../../i18n/i18n.tsx";
 import { errorText } from "../../i18n/errors.ts";
 
-const field = "rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-100 outline-none focus:ring-1 focus:ring-sky-500";
+const field = "field";
 /** Pieces per batch by long side: every PNG is held until the zip is written. */
 export const BATCH_LIMITS: Readonly<Record<number, number>> = { 1000: 200, 2000: 120, 4000: 40 };
 
@@ -62,7 +62,7 @@ export function BatchTab({ doc, hash, notify, onBusy }: Props) {
 
   const running = progress !== null;
   return (
-    <div className="space-y-3 text-xs text-zinc-300">
+    <div className="space-y-3 text-xs text-fg-muted">
       <div className="flex flex-wrap items-center gap-2">
         <label className="flex items-center gap-1">
           {t("batch.pieces")}
@@ -101,11 +101,11 @@ export function BatchTab({ doc, hash, notify, onBusy }: Props) {
           </select>
         </label>
         {running ? (
-          <button type="button" className="rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700" onClick={() => run.current?.cancel()}>
+          <button type="button" className="btn btn-solid" onClick={() => run.current?.cancel()}>
             {t("common.cancel")}
           </button>
         ) : (
-          <button type="button" className="rounded bg-sky-700 px-2 py-0.5 text-white hover:bg-sky-600" onClick={start}>
+          <button type="button" className="btn btn-primary" onClick={start}>
             {t("batch.export")}
           </button>
         )}
@@ -113,16 +113,16 @@ export function BatchTab({ doc, hash, notify, onBusy }: Props) {
       {progress && (
         <div className="flex items-center gap-2" aria-live="polite">
           <progress className="h-2 w-64" value={progress.done} max={progress.total} aria-label={t("batch.progress")} />
-          <span className="tabular-nums text-zinc-400">
+          <span className="tabular-nums text-fg-muted">
             {progress.done} / {progress.total}
           </span>
         </div>
       )}
-      <p className="text-[11px] text-zinc-500">
+      <p className="text-2xs text-fg-subtle">
         {t("batch.about", { max, size })}
       </p>
       {hasScripts(drawable(doc)) && (
-        <p className="text-[11px] text-zinc-500">{t("batch.scripts")}</p>
+        <p className="text-2xs text-fg-subtle">{t("batch.scripts")}</p>
       )}
     </div>
   );

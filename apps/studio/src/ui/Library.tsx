@@ -143,23 +143,23 @@ export function Library({ doc, hash, onLoad, onSaved, onClose, notify }: Props) 
         type="button"
         onClick={() => onLoad(e.doc, e.hash)}
         title={t("library.load", { name: e.name })}
-        className="flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-lg bg-zinc-900 ring-1 ring-zinc-800 transition hover:ring-2 hover:ring-sky-500"
+        className="flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-dialog bg-surface-1 ring-1 ring-line transition hover:ring-2 hover:ring-focus"
       >
         {urls[i] ? (
           <img src={urls[i] ?? undefined} alt={e.name} className="max-h-full max-w-full object-contain" />
         ) : (
-          <span className="text-xs text-zinc-600">...</span>
+          <span className="text-xs text-fg-disabled">...</span>
         )}
       </button>
       <div className="mt-1 flex items-center justify-between gap-1">
-        <span className="truncate text-[11px] text-zinc-300">{e.name}</span>
+        <span className="truncate text-2xs text-fg-muted">{e.name}</span>
         {e.userId && (
           <button
             type="button"
             onClick={() => remove(e)}
             onBlur={() => setConfirming((c) => (c === e.userId ? null : c))}
-            className={`rounded px-1.5 py-0.5 text-[11px] ${
-              confirming === e.userId ? "bg-red-800 text-white" : "text-zinc-500 hover:bg-red-900/60 hover:text-red-200"
+            className={`rounded-control px-1.5 py-0.5 text-2xs ${
+              confirming === e.userId ? "bg-danger-soft text-fg" : "text-fg-subtle hover:bg-danger-soft hover:text-danger"
             }`}
             aria-label={confirming === e.userId ? t("library.confirmDelete", { name: e.name }) : t("library.delete", { name: e.name })}
           >
@@ -175,15 +175,15 @@ export function Library({ doc, hash, onLoad, onSaved, onClose, notify }: Props) 
     <div
       ref={dialogRef}
       tabIndex={-1}
-      className="absolute inset-0 z-30 flex flex-col gap-4 overflow-auto bg-zinc-950 p-4 outline-none"
+      className="absolute inset-0 z-30 flex flex-col gap-4 overflow-auto bg-app p-4 outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={t("toolbar.library")}
     >
-      <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
-        <span className="font-semibold text-white">{t("toolbar.library")}</span>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
+        <span className="font-semibold text-fg">{t("toolbar.library")}</span>
         <input
-          className="w-48 rounded bg-zinc-800 px-1.5 py-0.5 text-zinc-100 outline-none focus:ring-1 focus:ring-sky-500"
+          className="w-48 rounded-control bg-control px-1.5 py-0.5 text-fg outline-none focus:ring-1 focus:ring-focus"
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && save()}
@@ -192,7 +192,7 @@ export function Library({ doc, hash, onLoad, onSaved, onClose, notify }: Props) 
         />
         <button
           type="button"
-          className="rounded bg-sky-700 px-2 py-0.5 text-white hover:bg-sky-600 disabled:opacity-40"
+          className="btn btn-primary"
           onClick={save}
           disabled={!available || saving}
         >
@@ -200,14 +200,14 @@ export function Library({ doc, hash, onLoad, onSaved, onClose, notify }: Props) 
         </button>
         <button
           type="button"
-          className="rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700 disabled:opacity-40"
+          className="btn btn-solid"
           disabled={user.length === 0}
           onClick={() => download(libraryFile(user), "tramaloom-library.json")}
           title={t("library.exportAllHint")}
         >
           {t("library.exportAll")}
         </button>
-        <label className="cursor-pointer rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700" title={t("library.importHint")}>
+        <label className="cursor-pointer rounded-control bg-control px-2 py-0.5 hover:bg-control-hover" title={t("library.importHint")}>
           {t("library.import")}
           <input
             type="file"
@@ -221,29 +221,29 @@ export function Library({ doc, hash, onLoad, onSaved, onClose, notify }: Props) 
             }}
           />
         </label>
-        <span className="text-zinc-500" aria-live="polite">
+        <span className="text-fg-subtle" aria-live="polite">
           {error ?? ""}
         </span>
         <div className="flex-1" />
-        <button type="button" className="rounded bg-zinc-800 px-2 py-0.5 hover:bg-zinc-700" onClick={onClose}>
+        <button type="button" className="btn btn-solid" onClick={onClose}>
           {t("common.doneEsc")}
         </button>
       </div>
       <section>
-        <h2 className="mb-2 text-[11px] uppercase tracking-wide text-zinc-500">{t("library.builtIn")}</h2>
+        <h2 className="mb-2 text-2xs uppercase tracking-wide text-fg-subtle">{t("library.builtIn")}</h2>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3">
           {entries.slice(0, builtins).map((e, i) => tile(e, i))}
         </div>
       </section>
       <section>
-        <h2 className="mb-1 text-[11px] uppercase tracking-wide text-zinc-500">{t("library.yours")}</h2>
-        <p className="mb-2 text-[11px] text-amber-200/80">
+        <h2 className="mb-1 text-2xs uppercase tracking-wide text-fg-subtle">{t("library.yours")}</h2>
+        <p className="mb-2 text-2xs text-warn">
           {t("library.storageNote")}
         </p>
         {!available ? (
-          <p className="text-xs text-zinc-500">{t("library.noStorage")}</p>
+          <p className="text-xs text-fg-subtle">{t("library.noStorage")}</p>
         ) : user.length === 0 ? (
-          <p className="text-xs text-zinc-500">{t("library.empty")}</p>
+          <p className="text-xs text-fg-subtle">{t("library.empty")}</p>
         ) : (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3">
             {entries.slice(builtins).map((e, i) => tile(e, i + builtins))}

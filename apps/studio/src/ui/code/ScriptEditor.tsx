@@ -177,13 +177,13 @@ export function ScriptEditor({ layer, running, renderError, onApply, onClose, as
   const drawLine = drawError ? Number(/line (\d+)/.exec(drawError)?.[1] ?? 0) || null : null;
 
   return (
-    <section aria-label={t("editor.codeOf", { label: script?.label ?? "Script" })} className="flex h-[45%] min-h-56 shrink-0 flex-col border-t border-zinc-800 bg-zinc-900">
-      <div className="flex items-center gap-2 border-b border-zinc-800 px-3 py-1.5">
-        <h2 className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
+    <section aria-label={t("editor.codeOf", { label: script?.label ?? "Script" })} className="flex h-[45%] min-h-56 shrink-0 flex-col border-t border-line bg-surface-1">
+      <div className="flex items-center gap-2 border-b border-line px-3 py-1.5">
+        <h2 className="min-w-0 flex-1 truncate text-xs font-semibold text-fg">
           {t("editor.title", { label: script?.label ?? "Script" })}
-          <span className="ml-2 font-normal text-zinc-500">{t("editor.live")}</span>
+          <span className="ml-2 font-normal text-fg-subtle">{t("editor.live")}</span>
         </h2>
-        <button type="button" className="rounded px-2 py-0.5 text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100" onClick={onClose}>
+        <button type="button" className="btn" onClick={onClose}>
           {t("common.close")}
         </button>
       </div>
@@ -191,50 +191,50 @@ export function ScriptEditor({ layer, running, renderError, onApply, onClose, as
       <div className={`flex min-h-0 flex-1 ${aside ? "flex-col-reverse lg:flex-row" : ""}`}>
         <div ref={host} className="min-h-0 min-w-0 flex-1 overflow-hidden" />
         {aside ? (
-          <div className="panel-scroll max-h-44 shrink-0 overflow-y-auto border-b border-zinc-800 px-3 py-2 lg:max-h-none lg:w-80 lg:border-b-0 lg:border-l">{aside}</div>
+          <div className="panel-scroll max-h-44 shrink-0 overflow-y-auto border-b border-line px-3 py-2 lg:max-h-none lg:w-80 lg:border-b-0 lg:border-l">{aside}</div>
         ) : (
-          <details className="panel-scroll hidden w-72 shrink-0 overflow-y-auto border-l border-zinc-800 px-3 py-2 text-[11px] leading-snug text-zinc-400 lg:block" open>
-          <summary className="cursor-pointer select-none font-semibold uppercase tracking-wider text-zinc-500 hover:text-zinc-300">{t("editor.helpers")}</summary>
+          <details className="panel-scroll hidden w-72 shrink-0 overflow-y-auto border-l border-line px-3 py-2 text-2xs leading-snug text-fg-muted lg:block" open>
+          <summary className="cursor-pointer select-none font-semibold uppercase tracking-wider text-fg-subtle hover:text-fg-muted">{t("editor.helpers")}</summary>
           <dl className="mt-2 flex flex-col gap-1.5">
             {HELPERS.map(([name, what]) => (
               <div key={name}>
-                <dt className="font-mono text-zinc-200">{name}</dt>
+                <dt className="font-mono text-fg">{name}</dt>
                 <dd>{t(what)}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-zinc-500">{t("editor.helpersNote")}</p>
+          <p className="mt-3 text-fg-subtle">{t("editor.helpersNote")}</p>
         </details>
         )}
       </div>
-      <div className="border-t border-zinc-800 px-3 py-1.5 text-[11px]" role="status" aria-live="polite">
-        {status.kind === "checking" && <p className="text-zinc-500">{t("editor.checking")}</p>}
+      <div className="border-t border-line px-3 py-1.5 text-2xs" role="status" aria-live="polite">
+        {status.kind === "checking" && <p className="text-fg-subtle">{t("editor.checking")}</p>}
         {status.kind === "error" && (
-          <p className="text-red-300">
+          <p className="text-danger">
             {status.line !== null && (
-              <button type="button" className="mr-1.5 rounded bg-red-950 px-1.5 text-red-200 hover:bg-red-900" onClick={() => goTo(status.line ?? 1)}>
+              <button type="button" className="btn btn-danger mr-1.5 px-1.5 py-0" onClick={() => goTo(status.line ?? 1)}>
                 {t("editor.line", { n: status.line ?? 1 })}
               </button>
             )}
             {status.message}
-            <span className="text-zinc-500">{t("editor.keepsDrawing")}</span>
+            <span className="text-fg-subtle">{t("editor.keepsDrawing")}</span>
           </p>
         )}
         {drawError && (
-          <p className="text-red-300">
+          <p className="text-danger">
             {drawLine !== null && (
-              <button type="button" className="mr-1.5 rounded bg-red-950 px-1.5 text-red-200 hover:bg-red-900" onClick={() => goTo(drawLine)}>
+              <button type="button" className="btn btn-danger mr-1.5 px-1.5 py-0" onClick={() => goTo(drawLine)}>
                 {t("editor.line", { n: drawLine })}
               </button>
             )}
             {drawError}
           </p>
         )}
-        {status.kind === "ok" && !drawError && running && <p className="text-emerald-300/80">{t("editor.drawing")}</p>}
-        {status.kind === "ok" && !running && <p className="text-amber-200/80">{t("editor.notRunning")}</p>}
+        {status.kind === "ok" && !drawError && running && <p className="text-success">{t("editor.drawing")}</p>}
+        {status.kind === "ok" && !running && <p className="text-warn">{t("editor.notRunning")}</p>}
         {warnings.slice(0, 3).map((w) => (
-          <p key={w.line} className="text-amber-200/80">
-            <button type="button" className="mr-1.5 rounded bg-amber-950/60 px-1.5 hover:bg-amber-900/60" onClick={() => goTo(w.line)}>
+          <p key={w.line} className="text-warn">
+            <button type="button" className="mr-1.5 rounded-control bg-warn-soft px-1.5 hover:bg-warn-soft" onClick={() => goTo(w.line)}>
               {t("editor.line", { n: w.line })}
             </button>
             {t(w.advice, { token: w.token })}

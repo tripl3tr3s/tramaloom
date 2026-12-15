@@ -30,7 +30,7 @@ export function LessonPicker({ onStart, onClose }: Props) {
     ["glossary", t("learn.glossary")],
   ];
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/60 p-4 max-md:fixed max-md:p-0" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="absolute inset-0 z-30 flex items-center justify-center bg-scrim p-4 max-md:fixed max-md:p-0" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={ref}
         tabIndex={-1}
@@ -38,25 +38,25 @@ export function LessonPicker({ onStart, onClose }: Props) {
         aria-modal="true"
         aria-labelledby="learn-title"
         lang={lang}
-        className="flex max-h-full w-full max-w-2xl flex-col rounded-lg border border-zinc-700 bg-zinc-900 text-xs text-zinc-300 shadow-2xl shadow-black/60 outline-none max-md:h-full max-md:rounded-none max-md:border-0"
+        className="flex max-h-full w-full max-w-2xl flex-col animate-pop rounded-dialog border border-line-strong bg-surface-2 text-xs text-fg-muted shadow-high outline-none max-md:h-full max-md:rounded-none max-md:border-0"
       >
         <div className="flex items-center gap-2 px-4 pt-4">
-          <h2 id="learn-title" className="flex-1 text-sm font-semibold text-white">
+          <h2 id="learn-title" className="flex-1 text-sm font-semibold text-fg">
             {t("learn.title")}
           </h2>
           <LangSwitch />
-          <button type="button" className="rounded px-2 py-0.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100" onClick={onClose}>
+          <button type="button" className="btn" onClick={onClose}>
             {t("common.close")}
           </button>
         </div>
-        <div role="tablist" aria-label={t("learn.tabs")} className="flex flex-wrap gap-1 border-b border-zinc-800 px-4 pb-2 pt-3">
+        <div role="tablist" aria-label={t("learn.tabs")} className="flex flex-wrap gap-1 border-b border-line px-4 pb-2 pt-3">
           {tabs.map(([id, label]) => (
             <button
               key={id}
               type="button"
               role="tab"
               aria-selected={tab === id}
-              className={`rounded px-2 py-1 ${tab === id ? "bg-zinc-700 text-white" : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"}`}
+              className={`rounded-control px-2 py-1 ${tab === id ? "bg-control-hover text-fg" : "text-fg-muted hover:bg-control hover:text-fg"}`}
               onClick={() => setTab(id)}
             >
               {label}
@@ -66,16 +66,16 @@ export function LessonPicker({ onStart, onClose }: Props) {
         <div role="tabpanel" className="panel-scroll min-h-0 flex-1 overflow-y-auto p-4">
           {tab === "lessons" && (
             <>
-              <p className="mb-3 leading-relaxed text-zinc-400">{t("lessons.intro")}</p>
+              <p className="mb-3 leading-relaxed text-fg-muted">{t("lessons.intro")}</p>
               <ol className="flex flex-col gap-2">
                 {LESSONS.map((lesson, i) => (
-                  <li key={lesson.id} className="flex items-start gap-3 rounded-md border border-zinc-800 p-3">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-zinc-800 text-[11px] font-semibold text-zinc-200">{i + 1}</span>
+                  <li key={lesson.id} className="flex items-start gap-3 rounded-panel border border-line p-3">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-control text-2xs font-semibold text-fg">{i + 1}</span>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-semibold text-zinc-100">{lesson.title[lang]}</h3>
-                      <p className="mt-0.5 leading-snug text-zinc-400">{lesson.summary[lang]}</p>
+                      <h3 className="font-semibold text-fg">{lesson.title[lang]}</h3>
+                      <p className="mt-0.5 leading-snug text-fg-muted">{lesson.summary[lang]}</p>
                     </div>
-                    <button type="button" className="shrink-0 rounded bg-sky-700 px-2.5 py-1 text-white hover:bg-sky-600" onClick={() => onStart(lesson)}>
+                    <button type="button" className="btn btn-primary shrink-0" onClick={() => onStart(lesson)}>
                       {t("lessons.start")}
                     </button>
                   </li>
@@ -85,13 +85,13 @@ export function LessonPicker({ onStart, onClose }: Props) {
           )}
           {tab === "guide" && (
             <>
-              <p className="mb-3 leading-relaxed text-zinc-400">{PLOT_GUIDE.summary[lang]}</p>
+              <p className="mb-3 leading-relaxed text-fg-muted">{PLOT_GUIDE.summary[lang]}</p>
               <ol className="flex flex-col gap-3">
                 {PLOT_GUIDE.steps.map((step, i) => (
                   <li key={step.title.en} className="flex gap-3">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-zinc-800 text-[11px] font-semibold text-zinc-200">{i + 1}</span>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-control text-2xs font-semibold text-fg">{i + 1}</span>
                     <div className="min-w-0 flex-1 leading-relaxed">
-                      <h3 className="mb-1 font-semibold text-zinc-100">{step.title[lang]}</h3>
+                      <h3 className="mb-1 font-semibold text-fg">{step.title[lang]}</h3>
                       <LessonText text={step.body[lang]} />
                     </div>
                   </li>
@@ -101,12 +101,12 @@ export function LessonPicker({ onStart, onClose }: Props) {
           )}
           {tab === "glossary" && (
             <>
-              <p className="mb-3 leading-relaxed text-zinc-400">{t("learn.glossaryIntro")}</p>
+              <p className="mb-3 leading-relaxed text-fg-muted">{t("learn.glossaryIntro")}</p>
               <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-[9rem_1fr]">
                 {GLOSSARY.map((entry) => (
                   <div key={entry.term.en} className="contents">
-                    <dt className="font-semibold text-zinc-100">{entry.term[lang]}</dt>
-                    <dd className="mb-1 leading-relaxed text-zinc-400 sm:mb-0">{entry.meaning[lang]}</dd>
+                    <dt className="font-semibold text-fg">{entry.term[lang]}</dt>
+                    <dd className="mb-1 leading-relaxed text-fg-muted sm:mb-0">{entry.meaning[lang]}</dd>
                   </div>
                 ))}
               </dl>

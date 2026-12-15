@@ -95,23 +95,23 @@ export function CodeView({ moduleId, label, onClose, notify, onRemix }: Props) {
   };
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/60 p-4 max-md:fixed max-md:p-0" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="absolute inset-0 z-30 flex items-center justify-center bg-scrim p-4 max-md:fixed max-md:p-0" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={ref}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="code-title"
-        className="flex h-full max-h-[52rem] w-full max-w-4xl flex-col rounded-lg border border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 outline-none max-md:max-h-none max-md:rounded-none max-md:border-0"
+        className="flex h-full max-h-[52rem] w-full max-w-4xl flex-col animate-pop rounded-dialog border border-line-strong bg-surface-2 shadow-high outline-none max-md:max-h-none max-md:rounded-none max-md:border-0"
       >
-        <div className="flex items-center gap-2 border-b border-zinc-800 px-4 py-2.5">
-          <h2 id="code-title" className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
+        <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
+          <h2 id="code-title" className="min-w-0 flex-1 truncate text-sm font-semibold text-fg">
             {t("code.howDraws", { label })}
           </h2>
           {onRemix && (
             <button
               type="button"
-              className="rounded bg-sky-700 px-2 py-0.5 text-xs text-white hover:bg-sky-600 disabled:opacity-30"
+              className="rounded-control bg-accent px-2 py-0.5 text-xs text-on-accent hover:bg-accent-hover disabled:opacity-30"
               onClick={remix}
               disabled={!source}
               title={t("code.remixHint")}
@@ -119,28 +119,28 @@ export function CodeView({ moduleId, label, onClose, notify, onRemix }: Props) {
               {t("code.remix")}
             </button>
           )}
-          <button type="button" className="rounded px-2 py-0.5 text-xs text-zinc-300 hover:bg-zinc-800 hover:text-white disabled:opacity-30" onClick={copy} disabled={!source}>
+          <button type="button" className="btn" onClick={copy} disabled={!source}>
             {t("code.copy")}
           </button>
-          <button type="button" className="rounded px-2 py-0.5 text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100" onClick={onClose}>
+          <button type="button" className="btn" onClick={onClose}>
             {t("common.close")}
           </button>
         </div>
 
-        <details open className="group border-b border-zinc-800 px-4 py-2 text-xs leading-relaxed text-zinc-300">
-          <summary className="cursor-pointer select-none text-[11px] font-semibold uppercase tracking-wider text-zinc-500 hover:text-zinc-300">{t("code.howToRead")}</summary>
-          <ul className="mt-2 flex list-disc flex-col gap-1 pl-4 marker:text-zinc-600">
+        <details open className="group border-b border-line px-4 py-2 text-xs leading-relaxed text-fg-muted">
+          <summary className="cursor-pointer select-none text-2xs font-semibold uppercase tracking-wider text-fg-subtle hover:text-fg-muted">{t("code.howToRead")}</summary>
+          <ul className="mt-2 flex list-disc flex-col gap-1 pl-4 marker:text-fg-disabled">
             <li>{prose(t("code.read1"))}</li>
             <li>{prose(t("code.read2"))}</li>
             <li>{prose(t("code.read3"))}</li>
             <li>{prose(t("code.read4"))}</li>
           </ul>
-          <p className="mt-2 text-zinc-400">{prose(t("code.readTs"))}</p>
+          <p className="mt-2 text-fg-muted">{prose(t("code.readTs"))}</p>
         </details>
 
         <div className="min-h-0 flex-1 overflow-hidden px-1 py-1">
-          {source === undefined && <p className="p-3 text-xs text-zinc-500">{t("code.loading")}</p>}
-          {source === null && <p className="p-3 text-xs text-zinc-400">{t("code.none")}</p>}
+          {source === undefined && <p className="p-3 text-xs text-fg-subtle">{t("code.loading")}</p>}
+          {source === null && <p className="p-3 text-xs text-fg-muted">{t("code.none")}</p>}
           <div ref={host} className={source ? "h-full" : "hidden"} />
         </div>
       </div>
@@ -149,5 +149,5 @@ export function CodeView({ moduleId, label, onClose, notify, onRemix }: Props) {
 }
 
 function Code({ children }: { readonly children: ReactNode }) {
-  return <code className="rounded bg-zinc-800 px-1 py-px font-mono text-[11px] text-zinc-100">{children}</code>;
+  return <code className="rounded-control bg-control px-1 py-px font-mono text-2xs text-fg">{children}</code>;
 }

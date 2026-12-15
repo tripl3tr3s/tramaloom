@@ -114,3 +114,41 @@ export const PinIcon = () => (
     <path d="M6 2h4M7 2v4L4.5 9h7L9 6V2M8 9v5" />
   </Icon>
 );
+
+/** Two arrows chasing round: a new random seed. */
+export const RerollIcon = () => (
+  <Icon>
+    <path d="M13 6.5A5 5 0 0 0 3.6 5M3 9.5A5 5 0 0 0 12.4 11" />
+    <path d="M13 3v3.5H9.5M3 13V9.5h3.5" />
+  </Icon>
+);
+
+/** The studio's mark: the app icon's woven grid, in four of the thread colors. */
+export const BrandMark = () => (
+  <svg width={18} height={18} viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="7" height="7" rx="1.5" fill="var(--thread-1)" />
+    <rect x="10" y="1" width="7" height="7" rx="1.5" fill="var(--thread-2)" />
+    <rect x="1" y="10" width="7" height="7" rx="1.5" fill="var(--thread-4)" />
+    <rect x="10" y="10" width="7" height="7" rx="1.5" fill="var(--thread-3)" />
+    <path d="M4.5 13.5h9v-9" fill="none" stroke="var(--fg)" strokeWidth="1.4" strokeLinecap="round" />
+  </svg>
+);
+
+/** The theme toggle's three states: a sun, a moon, and half of each for "follow the system". */
+export const ThemeIcon = ({ choice }: { readonly choice: "system" | "light" | "dark" }) => (
+  <Icon>
+    {choice === "light" ? (
+      <>
+        <circle cx="8" cy="8" r="2.8" />
+        <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" />
+      </>
+    ) : choice === "dark" ? (
+      <path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z" />
+    ) : (
+      <>
+        <circle cx="8" cy="8" r="5.5" />
+        <path d="M8 2.5v11a5.5 5.5 0 0 0 0-11z" fill="currentColor" />
+      </>
+    )}
+  </Icon>
+);

@@ -4,10 +4,10 @@ import type { Vars } from "../i18n/i18n.tsx";
 import { initialLang, translate } from "../i18n/i18n.tsx";
 import type { MessageKey } from "../i18n/messages.ts";
 
-const page = "grid min-h-dvh place-items-center bg-zinc-950 p-6 text-zinc-200";
-const card = "w-full max-w-md space-y-3 rounded-lg border border-zinc-800 bg-zinc-900 p-5 text-sm leading-relaxed";
-const btn = "rounded bg-zinc-800 px-3 py-1 text-xs text-zinc-100 hover:bg-zinc-700";
-const primary = "rounded bg-sky-700 px-3 py-1 text-xs text-white hover:bg-sky-600";
+const page = "grid min-h-dvh place-items-center bg-app p-6 text-fg";
+const card = "w-full max-w-md space-y-3 rounded-dialog border border-line bg-surface-1 p-5 text-sm leading-relaxed";
+const btn = "btn btn-solid px-3";
+const primary = "btn btn-primary px-3";
 
 /** Features the studio cannot run without: render workers and compressed share links. */
 export function missingFeatures(): readonly string[] {
@@ -26,9 +26,9 @@ export function Unsupported({ missing }: { readonly missing: readonly string[] }
   return (
     <main className={page}>
       <div className={card}>
-        <h1 className="text-base font-semibold text-white">{tr("fallback.oldTitle")}</h1>
+        <h1 className="text-base font-semibold text-fg">{tr("fallback.oldTitle")}</h1>
         <p>{tr("fallback.oldBody")}</p>
-        <p className="text-xs text-zinc-500">{tr("fallback.missing", { list: missing.join(", ") })}</p>
+        <p className="text-xs text-fg-subtle">{tr("fallback.missing", { list: missing.join(", ") })}</p>
       </div>
     </main>
   );
@@ -39,14 +39,14 @@ export function Framed() {
   return (
     <main className={page}>
       <div className={card}>
-        <h1 className="text-base font-semibold text-white">{tr("fallback.framedTitle")}</h1>
+        <h1 className="text-base font-semibold text-fg">{tr("fallback.framedTitle")}</h1>
         <p>{tr("fallback.framedBody")}</p>
         <a className={`inline-block ${primary}`} href={window.location.href} target="_blank" rel="noopener noreferrer">
           {tr("fallback.framedOpen")}
         </a>
         {/* A sandboxed frame can block new tabs, so the address is also shown to copy. */}
-        <p className="text-xs text-zinc-500">{tr("fallback.framedAddress")}</p>
-        <p className="select-all break-all font-mono text-xs text-zinc-300">{window.location.href}</p>
+        <p className="text-xs text-fg-subtle">{tr("fallback.framedAddress")}</p>
+        <p className="select-all break-all font-mono text-xs text-fg-muted">{window.location.href}</p>
       </div>
     </main>
   );
@@ -78,7 +78,7 @@ export class ErrorBoundary extends Component<{ readonly children: ReactNode }, S
     return (
       <main className={page}>
         <div className={card}>
-          <h1 className="text-base font-semibold text-white">{tr("fallback.brokeTitle")}</h1>
+          <h1 className="text-base font-semibold text-fg">{tr("fallback.brokeTitle")}</h1>
           <p>{tr("fallback.brokeBody")}</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={primary} onClick={() => window.location.reload()}>
@@ -91,7 +91,7 @@ export class ErrorBoundary extends Component<{ readonly children: ReactNode }, S
               {tr("fallback.fresh")}
             </button>
           </div>
-          <details className="text-xs text-zinc-500">
+          <details className="text-xs text-fg-subtle">
             <summary className="cursor-pointer">{tr("fallback.details")}</summary>
             <pre className="mt-2 whitespace-pre-wrap break-words font-mono">{error.message}</pre>
           </details>

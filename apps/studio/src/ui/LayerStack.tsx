@@ -1,10 +1,11 @@
 import type { ArtDocument, Layer } from "@tramaloom/core";
 import { defaultRegistry, layerDef, SCRIPT_MODULE } from "@tramaloom/core";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { useState } from "react";
 import type { Zones } from "../state/layerOrder.ts";
 import { needsGrid, zones } from "../state/layerOrder.ts";
 import { MAX_LAYERS } from "../state/limits.ts";
+import { threadColor } from "../design/threads.ts";
 import type { Action } from "../state/store.ts";
 import { CopyIcon, DownIcon, EyeIcon, EyeOffIcon, GripIcon, PinIcon, PlusIcon, TrashIcon, UpIcon } from "./icons.tsx";
 import type { CoreText } from "../i18n/coreText.ts";
@@ -24,7 +25,7 @@ interface Props {
 }
 
 const iconBtn =
-  "grid size-6 place-items-center rounded text-zinc-500 hover:bg-zinc-700 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500 disabled:pointer-events-none disabled:opacity-30 aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:bg-transparent";
+  "grid size-6 place-items-center rounded-control text-fg-subtle hover:bg-control-hover hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-30 aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:bg-transparent";
 const ADDABLE = Object.values(defaultRegistry).filter((m) => m.id !== "canvas");
 const DRAG_TYPE = "application/x-tramaloom-layer";
 
@@ -121,7 +122,7 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
   return (
     <div className="flex flex-col gap-0.5 p-2">
       <div className="flex items-center justify-between px-1 pb-1">
-        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">{t("layers.title")}</h2>
+        <h2 className="text-2xs font-semibold uppercase tracking-wider text-fg-subtle">{t("layers.title")}</h2>
         <Menu
           label={t("layers.addLayer")}
           title={full ? t("layers.full", { max: MAX_LAYERS }) : t("layers.addHint")}
@@ -129,7 +130,7 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
           align="right"
           // Inside the scrolling layer panel, so it must fit the panel's width (w-60).
           width="w-[13.25rem]"
-          triggerClass="inline-flex items-center gap-1 rounded bg-zinc-800 px-1.5 py-0.5 text-[11px] text-zinc-200 hover:bg-zinc-700 disabled:opacity-30"
+          triggerClass="inline-flex items-center gap-1 rounded-control bg-control px-1.5 py-0.5 text-2xs text-fg hover:bg-control-hover disabled:opacity-30"
           trigger={
             <>
               <PlusIcon /> {t("layers.add")}
@@ -157,11 +158,13 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
           const showBefore = useful && drop === i;
           const showAfter = useful && drop === i + 1 && i === z.tail - 1;
           // A thin rule where the pinned head ends and where the pinned tail begins.
-          const divider = (i === z.head && i > 0) || (i === z.tail && i > z.head) ? "mt-1 border-t border-zinc-800 pt-1" : "";
+          const divider = (i === z.head && i > 0) || (i === z.tail && i > z.head) ? "mt-1 border-t border-line pt-1" : "";
           return (
             <li key={l.id} className={divider}>
               <div
                 data-layer-index={i}
+                data-selected={selected || undefined}
+                style={{ "--thread": threadColor(i) } as CSSProperties}
                 draggable={movable}
                 onDragStart={(e) => {
                   e.dataTransfer.setData(DRAG_TYPE, l.id);
@@ -179,13 +182,15 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
                   e.preventDefault();
                   onDrop();
                 }}
-                className={`group relative flex items-center gap-0.5 rounded py-1 pl-0.5 pr-1 text-xs ${selected ? "bg-sky-900/50 text-white" : "text-zinc-300 hover:bg-zinc-800"} ${dragId === l.id ? "opacity-40" : ""}`}
+                className={`group relative flex items-center gap-0.5 rounded-control py-1 pl-0.5 pr-1 text-xs ${selected ? "bg-accent-soft text-fg" : "text-fg-muted hover:bg-control"} ${dragId === l.id ? "opacity-40" : ""}`}
               >
-                {showBefore && <span className="pointer-events-none absolute inset-x-1 -top-px h-0.5 rounded bg-sky-400" />}
-                {showAfter && <span className="pointer-events-none absolute inset-x-1 -bottom-px h-0.5 rounded bg-sky-400" />}
+                {showBefore && <span className="pointer-events-none absolute inset-x-1 -top-px h-0.5 rounded-control bg-accent-hover" />}
+                {showAfter && <span className="pointer-events-none absolute inset-x-1 -bottom-px h-0.5 rounded-control bg-accent-hover" />}
+                {/* The layer's thread color; the same mark heads its settings panel. */}
+                <span className="thread-stripe my-0.5 mr-0.5" aria-hidden="true" />
                 {movable ? (
                   <span
-                    className="grid size-5 cursor-grab touch-none place-items-center text-zinc-600 group-hover:text-zinc-400 pointer-coarse:size-8"
+                    className="grid size-5 cursor-grab touch-none place-items-center text-fg-disabled group-hover:text-fg-muted pointer-coarse:size-8"
                     title={t("layers.drag")}
                     onPointerDown={(e) => {
                       if (e.pointerType === "mouse") return;
@@ -201,7 +206,7 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
                   </span>
                 ) : (
                   <span
-                    className={`grid size-5 place-items-center text-zinc-700 ${isCanvas ? "invisible" : ""}`}
+                    className={`grid size-5 place-items-center text-fg-disabled ${isCanvas ? "invisible" : ""}`}
                     title={pinnedHead ? t("layers.pinnedHead") : t("layers.pinnedTail")}
                   >
                     <PinIcon />
@@ -222,7 +227,7 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
                 )}
                 <button
                   type="button"
-                  className={`min-w-0 flex-1 truncate rounded px-1 py-0.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500 ${l.enabled ? "" : "text-zinc-500 line-through decoration-zinc-600"}`}
+                  className={`min-w-0 flex-1 truncate rounded-control px-1 py-0.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus ${l.enabled ? "" : "text-fg-subtle line-through decoration-fg-disabled"}`}
                   aria-current={selected ? "true" : undefined}
                   title={`${name} (id ${l.id})${movable ? "" : t("layers.pinnedSuffix")}`}
                   onClick={() => dispatch({ type: "select", layerId: l.id })}
@@ -235,13 +240,13 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
                 >
                   {name}
                   {needsGrid(doc.layers, i) && (
-                    <span className="ml-1.5 inline-grid size-3.5 place-items-center rounded-full bg-amber-500/20 align-[-1px] text-[9px] font-bold text-amber-300" title={t("layers.needsGrid")}>
+                    <span className="ml-1.5 inline-grid size-3.5 place-items-center rounded-full bg-warn-soft align-[-1px] text-[9px] font-bold text-warn" title={t("layers.needsGrid")}>
                       !<span className="sr-only">, {t("layers.needsGrid")}</span>
                     </span>
                   )}
                   {notRunning?.has(l.id) && (
                     <span
-                      className="ml-1.5 rounded bg-amber-500/15 px-1 py-px align-[1px] text-[9px] font-semibold uppercase tracking-wide text-amber-300"
+                      className="ml-1.5 rounded-control bg-warn-soft px-1 py-px align-[1px] text-[9px] font-semibold uppercase tracking-wide text-warn"
                       title={t("layers.notRunningHint")}
                     >
                       <span className="sr-only">, </span>{t("layers.notRunning")}
@@ -280,7 +285,7 @@ export function LayerStack({ doc, selectedId, dispatch, notRunning, onAddScript 
                     )}
                     <button
                       type="button"
-                      className={`${iconBtn} hover:bg-red-950 hover:text-red-300`}
+                      className={`${iconBtn} hover:bg-danger-soft hover:text-danger`}
                       aria-label={t("layers.removeNamed", { name })}
                       title={t("layers.remove")}
                       onClick={() => dispatch({ type: "removeLayer", layerId: l.id })}

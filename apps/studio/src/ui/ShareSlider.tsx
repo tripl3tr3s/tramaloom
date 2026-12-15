@@ -58,13 +58,13 @@ export function ShareSlider({ options, option, weights, share, drawn, label, onC
       aria-valuemax={100}
       aria-valuenow={pct}
       aria-valuetext={`${pct}%`}
-      className="slider-track relative flex-1 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500"
+      className="slider-track relative flex-1 cursor-pointer rounded-control focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus"
       data-share-slider={option}
       onKeyDown={onKey}
       {...drag}
     >
-      <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-zinc-800">
-        <span className={`absolute inset-y-0 left-0 rounded-full ${drawn ? "bg-sky-400" : "bg-sky-700"}`} style={{ width: `${share * 100}%` }} />
+      <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-control">
+        <span className={`absolute inset-y-0 left-0 rounded-full ${drawn ? "bg-accent-hover" : "bg-accent"}`} style={{ width: `${share * 100}%` }} />
       </span>
       <span className="share-thumb absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${share * 100}%` }} />
     </div>
